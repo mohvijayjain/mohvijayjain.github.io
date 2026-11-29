@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <div class="wrap">
@@ -103,9 +103,10 @@
       </article>
 
       <div class="grid-2">
-        <article class="card" data-roles="ai sde">
+        <article class="card" data-roles="sde">
           <h3>GeoSight</h3>
           <p>Six-band Sentinel-2 land-cover segmentation on 69,600+ tiles, with road networks extracted into graphs. Led the team and owned model training.</p>
+          <ul class="chips feature-only"><li>PyTorch</li><li>U-Net++</li><li>Google Earth Engine</li><li>networkx</li><li>Flask</li><li>React</li><li>Leaflet</li></ul>
           <a class="more" href="projects/geosight.html">Case study →</a>
         </article>
         <article class="card" data-roles="ai">
@@ -163,6 +164,9 @@
       document.querySelectorAll("[data-roles]").forEach(function (card) {
         card.hidden = role !== "all" && card.dataset.roles.split(" ").indexOf(role) === -1;
       });
+      // With only one or two projects, show them all as big feature boxes
+      var shown = document.querySelectorAll("[data-roles]:not([hidden])").length;
+      document.querySelector(".stack").classList.toggle("solo", role !== "all" && shown <= 2);
     });
   });
 </script>

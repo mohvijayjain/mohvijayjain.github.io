@@ -114,6 +114,12 @@ table.results { border-collapse: collapse; width: 100%; font-size: 15px; margin:
 .filter { font-family: var(--mono); font-size: 13px; min-height: 40px; padding: 6px 14px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); cursor: pointer; }
 .filter:hover { background: #fffbe6; }
 .filter.is-on { background: var(--ink); color: #fff; box-shadow: 3px 3px 0 var(--accent); }
+.card .feature-only { display: none; }
+/* When a filter leaves one or two projects, small cards become big feature boxes */
+.stack.solo .grid-2 { grid-template-columns: 1fr; }
+.stack.solo .card { border: 3px solid var(--ink); border-radius: 0; padding: 32px; gap: 14px; box-shadow: 8px 8px 0 var(--ink); }
+.stack.solo .card h3 { font-family: var(--display); font-size: 26px; font-weight: 700; }
+.stack.solo .card .feature-only { display: flex; }
 
 /* Case study: hero with chat, steps, field log */
 .case-split { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: center; }
