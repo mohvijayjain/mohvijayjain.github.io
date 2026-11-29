@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Munim · Mohvijay Jain</title>
+<meta name="description" content="Munim: a WhatsApp bot that reconciles UPI payments received on several family and worker phones for a small shop. Local OCR, PII masking, Hinglish questions.">
+<link rel="canonical" href="https://mohvijayjain.github.io/projects/munim.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohvijay Jain">
+<meta property="og:title" content="Munim · Mohvijay Jain">
+<meta property="og:description" content="A WhatsApp bot that replaces a shop's nightly phone calls: workers forward UPI screenshots, the owner asks in Hinglish and gets exact totals.">
+<meta property="og:url" content="https://mohvijayjain.github.io/projects/munim.html">
+<meta property="og:image" content="https://mohvijayjain.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Mohvijay Jain: AI engineer, forward deployed engineer, software engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Munim · Mohvijay Jain">
+<meta name="twitter:description" content="A WhatsApp bot that replaces a shop's nightly phone calls: workers forward UPI screenshots, the owner asks in Hinglish and gets exact totals.">
+<meta name="twitter:image" content="https://mohvijayjain.github.io/assets/og-image.png">
+<meta name="author" content="Mohvijay Jain">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="../index.html">mohvijay<span class="mark">.dev</span></a>
+    <div class="nav-links">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="btn btn-sm" href="../assets/Mohvijay_Jain_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+    </div>
+  </nav>
+
+  <header class="case-hero case-split">
+    <div class="case-copy">
+      <a class="back" href="../index.html#work">← All projects</a>
+      <span class="tag" style="align-self:flex-start">DEPLOYMENT · FDE · NOV 2026 – PRESENT</span>
+      <h1>Munim: the shop's <span class="mark">nightly hisaab</span>, on WhatsApp</h1>
+      <p class="lead">Customer: a family hardware shop. Customers pay by UPI to whichever family member or worker is at the counter, so the money lands on several personal phones. Every night, each person calls the owner and reads out what they received. Munim replaces those calls.</p>
+      <div class="actions">
+        <span class="btn btn-dark" aria-disabled="true">Code: publishing soon</span>
+        <span class="btn" aria-disabled="true">Demo video: after pilot</span>
+      </div>
+    </div>
+    <figure class="chat" aria-label="Example conversation with Munim (sample data)">
+      <div class="msg out">mujhe 26 nov ki payment nikal ke de</div>
+      <div class="msg in"><b>Payments · Thu, 26 Nov</b><br>Total ₹18,420 (35)<br>Raju ₹6,200 (14)<br>Sita ₹4,150 (9) …</div>
+      <div class="msg in">🆕 Naya worker: #1 Preeti<br>approve 1 · reject 1</div>
+      <div class="msg out">approve 1</div>
+      <figcaption>Example conversation · sample data</figcaption>
+    </figure>
+  </header>
+
+  <section class="stats" aria-label="Results">
+    <div class="stat"><b>20/20</b><span>Hinglish questions answered correctly</span></div>
+    <div class="stat"><b>~2s</b><span>LLM extraction per screenshot</span></div>
+    <div class="stat"><b>0</b><span>UTRs, phones or UPI IDs sent to the cloud</span></div>
+    <div class="stat"><b>49</b><span>automated tests</span></div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="how-h">
+    <h2 id="how-h">How I worked with the customer</h2>
+    <ol class="steps">
+      <li><b>1 · Discovery</b><span>Mapped the current process: payments split across phones, totals read out on nightly calls, mistakes found days later.</span></li>
+      <li><b>2 · Constraints</b><span>Free to run. Payment screenshots stay private. Questions come in Hinglish. Must work when my laptop is off.</span></li>
+      <li><b>3 · Build</b><span>Local OCR, PII masking before the LLM, totals computed in SQL, owner approval for new workers.</span></li>
+      <li class="now"><b>4 · Deploy</b><span>Official WhatsApp Cloud API webhook. Business verification in progress, then a pilot at the shop.</span></li>
+    </ol>
+  </section>
+
+  <article class="prose">
+    <h2>How it works</h2>
+    <ol class="pipeline">
+      <li><b>Worker forwards a payment screenshot</b><span>WhatsApp Cloud API calls a FastAPI webhook. The signature (HMAC SHA-256) is checked, and repeated message ids from Meta's retries are ignored.</span></li>
+      <li><b>OCR runs on our server</b><span>RapidOCR (PaddleOCR models on ONNX Runtime) turns the image into text. The image is deleted right after.</span></li>
+      <li><b>Mask before the cloud</b><span>UTRs, phone numbers and UPI IDs become placeholders like <code>&lt;REF_1&gt;</code>. Only masked text reaches the LLM.</span></li>
+      <li><b>LLM structures, never adds</b><span>NVIDIA Nemotron returns JSON: amount, sender, date, direction. Placeholders are restored locally.</span></li>
+      <li><b>Validate, then store</b><span>The amount must literally appear in the OCR text, sent payments are skipped, unclear ones are flagged. SQLite stores integer paise and dedupes on UTR.</span></li>
+      <li><b>Owner asks in Hinglish</b><span>Rules handle "aaj", "kal", "parso", "26 nov", "monday", "pichle 3 din". The LLM handles the rest, but only fills a fixed query template, never writes SQL.</span></li>
+    </ol>
+
+    <h2>Field log</h2>
+    <p>What broke while deploying, and what I did about it.</p>
+    <ul class="log">
+      <li><span class="when">Nov 2026</span><div><b>The planned model disappeared.</b> Llama 3.3 70B was no longer on NVIDIA's API. I listed the live catalogue, picked Nemotron 3.5 Lightning, and kept the provider behind one setting so the next swap is a config change.</div></li>
+      <li><span class="when">Nov 2026</span><div><b>Empty replies from a reasoning model.</b> It spent its whole token budget thinking and returned no JSON. Schema-constrained decoding made it worse. Turning thinking off fixed it and took extraction from about 8s to about 2s.</div></li>
+      <li><span class="when">Nov 2026</span><div><b>One wrong answer out of 20.</b> The LLM put "monday ki payment" on the wrong date. Weekday maths moved into the rules parser, which is exact. Score went from 19/20 to 20/20, with a test so "sun, aaj ka total" (sun = listen) isn't read as Sunday.</div></li>
+      <li><span class="when">Nov 2026</span><div><b>Messages accepted, never delivered.</b> Meta returned 200 but nothing arrived. I added logging for delivery reports, found error 131031 (account locked pending business verification), and started verification with the shop's GST registration.</div></li>
+    </ul>
+
+    <h2>Engineering decisions</h2>
+    <ul>
+      <li><b>The LLM never touches money maths.</b> Totals come from SQL on integer paise, so they're exact.</li>
+      <li><b>Rules first, LLM second.</b> Common phrasings are instant and deterministic; the model only handles the long tail.</li>
+      <li><b>Owner approval for workers.</b> A new number sends <code>join Preeti</code>; only the owner's <code>approve 1</code> lets it submit payments.</li>
+      <li><b>Fast acknowledgement.</b> The webhook answers Meta immediately and does OCR and the LLM call in the background, replying through the API.</li>
+    </ul>
+
+    <h2>Status</h2>
+    <p class="note">Built and tested: the live webhook receives WhatsApp messages and processes them, and 49 automated tests cover the pipeline. Replies are held by Meta until business verification completes; then the pilot at the shop starts. Pilot numbers and a demo video will be added here.</p>
+
+    <h2>Stack</h2>
+    <ul class="chips"><li>Python</li><li>FastAPI</li><li>WhatsApp Cloud API</li><li>RapidOCR</li><li>NVIDIA Nemotron</li><li>SQLite</li><li>pytest</li><li>Docker</li><li>ngrok</li></ul>
+  </article>
+
+  <footer class="cta">
+    <h2>Want the details?</h2>
+    <a href="mailto:mohvijayjain12@gmail.com">mohvijayjain12@gmail.com</a>
+  </footer>
+</div>
+</body>
+</html>

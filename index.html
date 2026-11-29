@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mohvijay Jain · AI Engineer</title>
-<meta name="description" content="Mohvijay Jain — AI engineer building RAG systems, LLM evaluation and self-healing ML pipelines.">
+<title>Mohvijay Jain · AI Engineer, FDE, SDE</title>
+<meta name="description" content="Mohvijay Jain — AI engineer who builds RAG systems, ML pipelines and a WhatsApp bot deployed for a real shop. Open to AI engineer, FDE and SDE internships.">
 <link rel="canonical" href="https://mohvijayjain.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mohvijay Jain">
-<meta property="og:title" content="Mohvijay Jain · AI Engineer">
-<meta property="og:description" content="AI engineer building RAG systems, LLM evaluation and self-healing ML pipelines. Projects: ScholarRAG, Sentinel-AI, GeoSight, NetraX.">
+<meta property="og:title" content="Mohvijay Jain · AI Engineer, FDE, SDE">
+<meta property="og:description" content="AI engineer building RAG systems, ML pipelines and Munim, a WhatsApp bot deployed for a real shop. Projects: Munim, ScholarRAG, Sentinel-AI, GeoSight, NetraX.">
 <meta property="og:url" content="https://mohvijayjain.github.io/">
 <meta property="og:image" content="https://mohvijayjain.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Mohvijay Jain, AI Engineer: ScholarRAG, Sentinel-AI, GeoSight, NetraX">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mohvijay Jain · AI Engineer">
-<meta name="twitter:description" content="AI engineer building RAG systems, LLM evaluation and self-healing ML pipelines. Projects: ScholarRAG, Sentinel-AI, GeoSight, NetraX.">
+<meta name="twitter:title" content="Mohvijay Jain · AI Engineer, FDE, SDE">
+<meta name="twitter:description" content="AI engineer building RAG systems, ML pipelines and Munim, a WhatsApp bot deployed for a real shop. Projects: Munim, ScholarRAG, Sentinel-AI, GeoSight, NetraX.">
 <meta name="twitter:image" content="https://mohvijayjain.github.io/assets/og-image.png">
 <meta name="author" content="Mohvijay Jain">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,9 +38,9 @@
   </nav>
 
   <header class="hero">
-    <span class="eyebrow">AI Engineer · B.Tech CSE (Data Science), Bennett University</span>
-    <h1>I build <span class="mark">RAG systems</span> that are measured, not just demoed.</h1>
-    <p class="lead">Hybrid retrieval, rerankers and RAGAS evaluation. Self-healing ML pipelines deployed on AWS. Currently an ML Research Intern at Yoga Flow.</p>
+    <span class="eyebrow">AI Engineer · Forward Deployed · Software Engineer · B.Tech CSE (Data Science), Bennett University</span>
+    <h1>I build AI systems and <span class="mark">ship them to real users.</span></h1>
+    <p class="lead">RAG with measured evals, ML pipelines deployed on AWS, and a WhatsApp bot built for a real hardware shop. I start from the user's problem, find the constraint, and deploy. Currently an ML Research Intern at Yoga Flow. Open to summer 2027 internships.</p>
     <div class="actions">
       <a class="btn btn-dark" href="#work">See projects</a>
       <a class="btn" href="https://github.com/mohvijayjain" target="_blank" rel="noopener">GitHub</a>
@@ -51,14 +51,34 @@
   <section class="stats" aria-label="Highlights">
     <div class="stat"><b>0.80</b><span>RAGAS faithfulness · ScholarRAG</span></div>
     <div class="stat"><b>40s → 1s</b><span>RAG latency fix · Sentinel-AI</span></div>
-    <div class="stat"><b>7.2M</b><span>reference rows monitored · Sentinel-AI</span></div>
-    <div class="stat"><b>69.6k</b><span>satellite tiles · GeoSight</span></div>
+    <div class="stat"><b>20/20</b><span>Hinglish questions · Munim</span></div>
+    <div class="stat"><b>0</b><span>payment IDs sent to the cloud · Munim</span></div>
   </section>
 
   <section id="work" class="section">
-    <h2>Selected work</h2>
+    <div class="work-head">
+      <h2>Selected work</h2>
+      <div class="filters" role="group" aria-label="Filter projects by role">
+        <button type="button" class="filter is-on" data-role="all" aria-pressed="true">All</button>
+        <button type="button" class="filter" data-role="ai" aria-pressed="false">AI engineer</button>
+        <button type="button" class="filter" data-role="fde" aria-pressed="false">FDE</button>
+        <button type="button" class="filter" data-role="sde" aria-pressed="false">SDE</button>
+      </div>
+    </div>
     <div class="stack">
-      <article class="card-feature">
+      <article class="card-feature" data-roles="fde sde ai">
+        <div class="card-head"><h3>Munim</h3><span class="tag">DEPLOYMENT · FDE</span></div>
+        <p>A WhatsApp bot that replaces a shop's nightly phone calls. Workers forward UPI payment screenshots; the owner asks "26 nov ki payment nikal ke de" in Hinglish and gets exact totals per person. OCR runs locally and payment IDs are masked before any LLM sees the text.</p>
+        <div class="metrics">
+          <div><b>20/20</b> <span>Hinglish questions</span></div>
+          <div><b>~2s</b> <span>LLM extraction</span></div>
+          <div><b>49</b> <span>tests</span></div>
+        </div>
+        <ul class="chips"><li>FastAPI</li><li>WhatsApp Cloud API</li><li>RapidOCR</li><li>NVIDIA Nemotron</li><li>SQLite</li></ul>
+        <a class="more" href="projects/munim.html">Read deployment story →</a>
+      </article>
+
+      <article class="card-feature" data-roles="ai">
         <div class="card-head"><h3>ScholarRAG</h3><span class="tag">FEATURED · RAG</span></div>
         <p>Question answering over research papers, with an evaluation framework built alongside it. Hybrid retrieval (60% vector + 40% BM25), a BGE cross-encoder reranker, and Llama 3.1 70B answers that cite paper, section and page.</p>
         <div class="metrics">
@@ -70,7 +90,7 @@
         <a class="more" href="projects/scholarrag.html">Read case study →</a>
       </article>
 
-      <article class="card-feature">
+      <article class="card-feature" data-roles="ai sde">
         <div class="card-head"><h3>Sentinel-AI</h3><span class="tag">FEATURED · MLOPS</span></div>
         <p>A self-healing ML monitoring platform. Statistical, SHAP and prediction drift are scored together; a challenger model is retrained and promoted only if it passes four validation gates. An LLM RAG assistant explains every decision, cut from 40 seconds to about 1–2.</p>
         <div class="metrics">
@@ -83,12 +103,12 @@
       </article>
 
       <div class="grid-2">
-        <article class="card">
+        <article class="card" data-roles="ai">
           <h3>GeoSight</h3>
           <p>Six-band Sentinel-2 land-cover segmentation on 69,600+ tiles, with road networks extracted into graphs. Led the team and owned model training.</p>
           <a class="more" href="projects/geosight.html">Case study →</a>
         </article>
-        <article class="card">
+        <article class="card" data-roles="ai">
           <h3>NetraX</h3>
           <p>Diabetic retinopathy screening for rural clinics. I built the 4-qubit hybrid quantum-classical classifier on DINOv2 features.</p>
           <a class="more" href="projects/netrax.html">Case study →</a>
@@ -126,9 +146,25 @@
   </section>
 
   <footer id="contact" class="cta">
-    <h2>Open to AI Engineer internships.</h2>
+    <h2>Open to AI Engineer, FDE and SDE internships.</h2>
     <a href="mailto:mohvijayjain12@gmail.com">mohvijayjain12@gmail.com</a>
   </footer>
 </div>
+<script>
+  // Role filter: show only projects tagged for the chosen role
+  document.querySelectorAll(".filter").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var role = btn.dataset.role;
+      document.querySelectorAll(".filter").forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      document.querySelectorAll("[data-roles]").forEach(function (card) {
+        card.hidden = role !== "all" && card.dataset.roles.split(" ").indexOf(role) === -1;
+      });
+    });
+  });
+</script>
 </body>
 </html>
