@@ -16,6 +16,10 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--b
 a { color: var(--ink); }
 a:hover { color: var(--soft); }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+/* Skip link: hidden until a keyboard user tabs to it */
+.skip { position: absolute; left: 16px; top: -60px; z-index: 10; padding: 10px 16px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
+.skip:focus { top: 16px; color: #fff; }
+.skip:focus-visible { outline-color: var(--accent); }
 img { max-width: 100%; display: block; }
 
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
@@ -28,6 +32,8 @@ img { max-width: 100%; display: block; }
 .logo .mark { padding: 0 2px; }
 .nav-links { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; font-size: 14px; }
 .nav-links a { text-decoration: none; }
+/* Bigger tap area for text links without changing how they look */
+.nav-links a:not(.btn) { display: inline-block; padding: 8px 0; }
 
 /* Buttons */
 .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 12px 20px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; box-shadow: 4px 4px 0 var(--ink); transition: transform .12s ease, box-shadow .12s ease; }
@@ -45,7 +51,7 @@ img { max-width: 100%; display: block; }
 /* Stats */
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .stat { background: var(--bg); padding: 24px; }
-.stat b { display: block; font-family: var(--display); font-size: 32px; font-weight: 700; line-height: 1.2; }
+.stat b { display: block; font-family: var(--display); font-size: 32px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
 .stat span { font-size: 13px; color: var(--soft); }
 
 /* Sections */
@@ -67,7 +73,7 @@ img { max-width: 100%; display: block; }
 .chips li { border: 1px solid #d4d4d4; padding: 5px 10px; }
 .card { border: 1px solid var(--line); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 10px; }
 .card h3 { margin: 0; font-size: 18px; font-weight: 600; }
-.more { font-size: 14px; font-weight: 600; }
+.more { font-size: 14px; font-weight: 600; align-self: flex-start; padding: 6px 0; }
 
 /* Experience / skills */
 .row { padding: 48px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
@@ -82,6 +88,8 @@ img { max-width: 100%; display: block; }
 .cta h2 { margin: 0; font-family: var(--display); font-size: 32px; font-weight: 700; }
 .cta a { color: var(--accent); font-weight: 600; font-size: 16px; }
 .cta a:hover { color: #fff; }
+/* The default dark focus ring is invisible on the black footer */
+.cta a:focus-visible { outline-color: var(--accent); }
 
 /* Case study pages */
 .case-hero { padding: 72px 0 40px; display: flex; flex-direction: column; gap: 20px; }
@@ -143,6 +151,10 @@ table.results { border-collapse: collapse; width: 100%; font-size: 15px; margin:
 .log b { color: var(--ink); }
 
 /* Responsive */
+/* Four stat boxes get too narrow on tablets: switch to two per row */
+@media (max-width: 900px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 760px) {
   .case-split { grid-template-columns: 1fr; gap: 28px; }
   .chat { box-shadow: 5px 5px 0 var(--ink); }
