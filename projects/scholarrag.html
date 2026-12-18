@@ -1,108 +1,119 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ScholarRAG · Mohvijay Jain</title>
 <meta name="description" content="ScholarRAG: a RAG system over research papers with hybrid retrieval, reranking and RAGAS evaluation.">
 <link rel="canonical" href="https://mohvijayjain.github.io/projects/scholarrag.html">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="Mohvijay Jain">
 <meta property="og:title" content="ScholarRAG · Mohvijay Jain">
 <meta property="og:description" content="A RAG system over research papers with hybrid retrieval, reranking and RAGAS evaluation (0.80 faithfulness).">
 <meta property="og:url" content="https://mohvijayjain.github.io/projects/scholarrag.html">
 <meta property="og:image" content="https://mohvijayjain.github.io/assets/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Mohvijay Jain, AI Engineer: ScholarRAG, Sentinel-AI, GeoSight, NetraX">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ScholarRAG · Mohvijay Jain">
 <meta name="twitter:description" content="A RAG system over research papers with hybrid retrieval, reranking and RAGAS evaluation (0.80 faithfulness).">
 <meta name="twitter:image" content="https://mohvijayjain.github.io/assets/og-image.png">
-<meta name="author" content="Mohvijay Jain">
+<meta name="theme-color" content="#F8F7F2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../styles.css?v=7">
+<link rel="stylesheet" href="../styles.css?v=8">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
-  <nav class="nav" aria-label="Main">
-    <a class="logo" href="../index.html">mohvijay<span class="mark">.dev</span></a>
-    <div class="nav-links">
+  <header class="masthead">
+    <a class="brand" href="../index.html" aria-label="Mohvijay Jain, home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#FFDD45" stroke="#181818" stroke-width="1.5"/><g fill="none" stroke="#181818" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 26V13l6 8.5 6-8.5v13"/><path d="M24.5 13h7M28.5 13v14.5c0 3.5-2 5-5 5"/></g></svg>
+      <span>Mohvijay Jain<small>Chapter 02 · ScholarRAG</small></span>
+    </a>
+    <nav class="menu" aria-label="Main">
       <a href="../index.html#work">Work</a>
+      <a href="../index.html#broken">Broken &amp; fixed</a>
       <a href="../index.html#contact">Contact</a>
-      <a class="btn btn-sm" href="../assets/Mohvijay_Jain_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
-    </div>
-  </nav>
-
-  <main id="main">
-  <header class="case-hero">
-    <a class="back" href="../index.html#work">← All projects</a>
-    <span class="tag" style="align-self:flex-start">FEATURED · RAG · AUG 2026</span>
-    <h1>ScholarRAG: <span class="mark">measuring</span> what a RAG system gets right</h1>
-    <p class="lead">A question-answering assistant for research papers, built with an evaluation framework from day one: retrieval and answer quality are scored separately on a hand-written question set.</p>
-    <div class="actions">
-      <a class="btn btn-dark" href="https://github.com/mohvijayjain/ScholarRAG" target="_blank" rel="noopener">View code</a>
-    </div>
+      <a class="pill" href="../assets/Mohvijay_Jain_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+    </nav>
   </header>
 
-  <section class="stats" aria-label="Results">
-    <div class="stat"><b>0.80</b><span>faithfulness</span></div>
-    <div class="stat"><b>0.71</b><span>context precision</span></div>
-    <div class="stat"><b>0.70</b><span>context recall</span></div>
-    <div class="stat"><b>98</b><span>questions scored (RAGAS)</span></div>
-  </section>
+  <main id="main">
+  <header class="case-top">
+    <a class="back" href="../index.html#ch-scholarrag">← Contents</a>
+    <p class="label" style="margin:14px 0 0">02 · Retrieval-augmented generation · Aug 2026</p>
+    <h1>ScholarRAG</h1>
+    <p class="dek">Measuring what a RAG system gets right, written up the way the papers it reads are.</p>
+    <div class="actions"><a class="button solid" href="https://github.com/mohvijayjain/ScholarRAG" target="_blank" rel="noopener">View code ↗</a></div>
+  </header>
 
-  <article class="prose">
-    <h2>The problem</h2>
-    <p>Asking an LLM about papers gets you confident answers with no way to check them. I wanted answers grounded only in the uploaded PDFs, with the paper, section and page for every claim, and numbers that show how often retrieval and generation actually work.</p>
-
-    <h2>How it works</h2>
-    <ol class="pipeline">
-      <li><b>Ingest</b><span>PDFs parsed to Markdown with PyMuPDF4LLM. References, acknowledgements and appendices are cut before chunking, and the last heading is carried across pages so every chunk knows its section.</span></li>
-      <li><b>Chunk &amp; index</b><span>Recursive splitting on Markdown headings (1,000 chars, 300 overlap), embedded with BAAI/bge-small-en-v1.5 into ChromaDB.</span></li>
-      <li><b>Hybrid retrieve</b><span>Ensemble of vector search (MMR, k=15) and BM25 (k=15), weighted 60 / 40, filtered to the documents the user selects.</span></li>
-      <li><b>Rerank</b><span>BAAI/bge-reranker-base cross-encoder keeps the top 4 chunks.</span></li>
-      <li><b>Generate</b><span>Llama 3.1 70B on NVIDIA NIM (temperature 0.2) answers only from those chunks, cites paper and section, and says it could not find the answer when the context doesn't contain it.</span></li>
-    </ol>
-
-    <h2>Evaluation</h2>
-    <p>I wrote 100 questions with reference answers across 19 ML/RAG papers (Attention, BERT, DPR, RAG, LoRA, Self-RAG, ReAct and others), tagged by type: concept, architecture, implementation, comparison and evaluation. RAGAS scores them with Llama 3.1 70B as the judge.</p>
-    <table class="results">
-      <thead><tr><th>Metric</th><th>Score</th></tr></thead>
-      <tbody>
-        <tr><td>Faithfulness</td><td>0.80</td></tr>
-        <tr><td>Context precision</td><td>0.71</td></tr>
-        <tr><td>Context recall</td><td>0.70</td></tr>
-        <tr><td>Answer relevancy</td><td>0.52</td></tr>
-      </tbody>
-    </table>
-    <p class="note">Honest caveat: on the free NIM tier the judge model timed out on some rows, so not every metric was scored on all 98 questions. Answer relevancy is the weakest score and the next thing I'm working on.</p>
-
-    <h2>Engineering decisions</h2>
-    <ul>
-      <li><b>Section-aware metadata.</b> Carrying headings across page breaks is what makes "paper + section + page" citations possible.</li>
-      <li><b>Cleaning before chunking.</b> Dropping reference lists removed a big source of noisy, citation-only matches.</li>
-      <li><b>Per-document filters on both retrievers.</b> The hybrid retriever is rebuilt with matching Chroma and BM25 filters, falling back to vector-only when BM25 has nothing to match.</li>
-      <li><b>Built for rate limits.</b> Exponential backoff, batched evaluation with cooldowns, resumable runs and a failed-question log kept a 100-question eval running on a free API tier.</li>
-    </ul>
-
-    <h2>API</h2>
-    <p><code>POST /upload</code> ingest a PDF · <code>GET /documents</code> list indexed papers · <code>POST /chat</code> ask a question, returns answer + sources. A Streamlit UI sits on top.</p>
-
-    <h2>Stack</h2>
-    <ul class="chips"><li>Python</li><li>LangChain</li><li>ChromaDB</li><li>BGE embeddings</li><li>BM25</li><li>BGE reranker</li><li>Llama 3.1 70B</li><li>NVIDIA NIM</li><li>RAGAS</li><li>FastAPI</li><li>Streamlit</li></ul>
-  </article>
-
+  <div class="paper-page">
+    <div class="paper">
+      <div class="paper-meta"><span>Project write-up · not a peer-reviewed publication</span><span>Aug 2026</span></div>
+      <h4>ScholarRAG: Measuring What a RAG System Gets Right</h4>
+      <p class="authors">Mohvijay Jain · Bennett University</p>
+      <p class="abs-h">Abstract</p>
+      <p>Asking an LLM about papers gets confident answers with no way to check them. ScholarRAG answers only from the uploaded PDFs, cites <span class="hl">paper, section and page</span> for every claim<span class="cite">[1]</span>, and was built with an evaluation framework from day one so retrieval and answer quality are scored separately. On 100 hand-written questions across 19 ML/RAG papers, RAGAS scores faithfulness <span class="anno"><b>0.80</b><svg class="scribble yellow draw" viewBox="0 0 120 50" preserveAspectRatio="none" style="left:-12px;top:-10px;width:calc(100% + 24px);height:calc(100% + 20px)" aria-hidden="true"><path pathLength="100" style="--len:100" vector-effect="non-scaling-stroke" d="M14 30 C 8 12, 50 4, 78 6 C 108 8, 118 20, 112 34 C 104 48, 62 50, 36 46 C 12 42, 4 30, 18 18 C 26 12, 40 9, 52 8"/></svg></span>, context precision 0.71 and context recall 0.70<span class="cite">[2]</span>.</p>
+      <div class="cols">
+        <h5><span>1</span>Method</h5>
+        <ol>
+          <li><b>Ingest.</b> PDFs are parsed to Markdown with PyMuPDF4LLM. References, acknowledgements and appendices are cut before chunking, and the last heading is carried across pages so every chunk knows its section.</li>
+          <li><b>Chunk &amp; index.</b> Recursive splitting on Markdown headings (1,000 characters, 300 overlap), embedded with BAAI/bge-small-en-v1.5 into ChromaDB.</li>
+          <li><b>Hybrid retrieval.</b> An ensemble of vector search (MMR, k=15) and BM25 (k=15), <span class="hl">weighted 60 / 40</span>, filtered to the documents the user selects.</li>
+          <li><b>Rerank.</b> A BAAI/bge-reranker-base cross-encoder keeps the top 4 chunks.</li>
+          <li><b>Generate.</b> Llama 3.1 70B on NVIDIA NIM (temperature 0.2) answers only from those chunks, cites paper and section, and says so when the context doesn't contain the answer.</li>
+        </ol>
+        <h5><span>2</span>Evaluation</h5>
+        <p>100 questions with reference answers across 19 papers (Attention, BERT, DPR, RAG, LoRA, Self-RAG, ReAct and others), tagged as concept, architecture, implementation, comparison or evaluation. RAGAS scores them with Llama 3.1 70B as the judge.</p>
+        <table class="results">
+          <caption>Table 1 · RAGAS scores</caption>
+          <thead><tr><th>Metric</th><th class="n">Score</th></tr></thead>
+          <tbody>
+            <tr><td>Faithfulness</td><td class="n">0.80</td></tr>
+            <tr><td>Context precision</td><td class="n">0.71</td></tr>
+            <tr><td>Context recall</td><td class="n">0.70</td></tr>
+            <tr><td>Answer relevancy</td><td class="n">0.52</td></tr>
+          </tbody>
+        </table>
+        <p><b>Limitation.</b> On the free NIM tier the judge timed out on some rows, so not every metric was scored on all 98 questions. Answer relevancy is the weakest score and the next thing to fix.</p>
+        <h5><span>3</span>Engineering decisions</h5>
+        <p><b>Section-aware metadata.</b> Carrying headings across page breaks is what makes "paper + section + page" citations possible.</p>
+        <p><b>Cleaning before chunking.</b> Dropping reference lists removed a big source of noisy, citation-only matches.</p>
+        <p><b>Per-document filters on both retrievers.</b> The hybrid retriever is rebuilt with matching Chroma and BM25 filters, falling back to vector-only when BM25 has nothing to match.</p>
+        <p><b>Built for rate limits.</b> Exponential backoff, batched evaluation with cooldowns, resumable runs and a failed-question log kept a 100-question eval running on a free API tier.</p>
+        <h5><span>4</span>Interface</h5>
+        <p><code>POST /upload</code> ingests a PDF, <code>GET /documents</code> lists indexed papers, <code>POST /chat</code> answers with sources. A Streamlit UI sits on top.</p>
+      </div>
+      <div class="refs">
+        <p>[1] Headings are carried across page breaks into chunk metadata.</p>
+        <p>[2] Judge: Llama 3.1 70B via RAGAS; 98 of 100 questions scored.</p>
+      </div>
+    </div>
+    <div class="margin-notes" style="max-width:860px;margin:28px auto 0;flex-direction:row;flex-wrap:wrap">
+      <div class="note-hand" style="flex:1 1 240px"><span class="hand">↑ the number I'm proudest of</span><p>Faithfulness 0.80: answers stay on what was retrieved.</p></div>
+      <div class="note-hand" style="flex:1 1 240px"><span class="hand">and the one I'm not</span><p>Answer relevancy 0.52, published anyway. It's next.</p></div>
+      <div style="flex:1 1 240px"><ul class="chips" style="padding:0"><li>LangChain</li><li>ChromaDB</li><li>BGE</li><li>BM25</li><li>Llama 3.1 70B</li><li>NVIDIA NIM</li><li>RAGAS</li><li>FastAPI</li><li>Streamlit</li></ul></div>
+    </div>
+  </div>
   </main>
 
-  <footer class="cta">
-    <h2>Want the details?</h2>
-    <a href="mailto:mohvijayjain12@gmail.com">mohvijayjain12@gmail.com</a>
+  <footer class="colophon">
+    <div>
+      <h2>Want the details?</h2>
+      <a class="mail" href="mailto:mohvijayjain12@gmail.com">mohvijayjain12@gmail.com</a>
+    </div>
+    <div>
+      <p><a href="../index.html#work">← Back to all five chapters</a></p>
+      <div class="links">
+        <a href="https://github.com/mohvijayjain" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/mohvijayjn/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="../assets/Mohvijay_Jain_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      </div>
+    </div>
+    <div class="small-print label"><span>Set in Fraunces, Inter &amp; JetBrains Mono</span><span>Mohvijay Jain · 2026</span></div>
   </footer>
 </div>
+<script src="../site.js?v=1"></script>
 </body>
 </html>

@@ -1,99 +1,145 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sentinel-AI · Mohvijay Jain</title>
 <meta name="description" content="Sentinel-AI: a self-healing ML monitoring and retraining platform with gated promotion and a RAG assistant.">
 <link rel="canonical" href="https://mohvijayjain.github.io/projects/sentinel-ai.html">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="Mohvijay Jain">
 <meta property="og:title" content="Sentinel-AI · Mohvijay Jain">
 <meta property="og:description" content="A self-healing ML monitoring and retraining platform with gated promotion and a RAG assistant, deployed on AWS.">
 <meta property="og:url" content="https://mohvijayjain.github.io/projects/sentinel-ai.html">
 <meta property="og:image" content="https://mohvijayjain.github.io/assets/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Mohvijay Jain, AI Engineer: ScholarRAG, Sentinel-AI, GeoSight, NetraX">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sentinel-AI · Mohvijay Jain">
 <meta name="twitter:description" content="A self-healing ML monitoring and retraining platform with gated promotion and a RAG assistant, deployed on AWS.">
 <meta name="twitter:image" content="https://mohvijayjain.github.io/assets/og-image.png">
-<meta name="author" content="Mohvijay Jain">
+<meta name="theme-color" content="#F8F7F2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../styles.css?v=7">
+<link rel="stylesheet" href="../styles.css?v=8">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
-  <nav class="nav" aria-label="Main">
-    <a class="logo" href="../index.html">mohvijay<span class="mark">.dev</span></a>
-    <div class="nav-links">
+  <header class="masthead">
+    <a class="brand" href="../index.html" aria-label="Mohvijay Jain, home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#FFDD45" stroke="#181818" stroke-width="1.5"/><g fill="none" stroke="#181818" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 26V13l6 8.5 6-8.5v13"/><path d="M24.5 13h7M28.5 13v14.5c0 3.5-2 5-5 5"/></g></svg>
+      <span>Mohvijay Jain<small>Chapter 03 · Sentinel-AI</small></span>
+    </a>
+    <nav class="menu" aria-label="Main">
       <a href="../index.html#work">Work</a>
+      <a href="../index.html#broken">Broken &amp; fixed</a>
       <a href="../index.html#contact">Contact</a>
-      <a class="btn btn-sm" href="../assets/Mohvijay_Jain_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
-    </div>
-  </nav>
-
-  <main id="main">
-  <header class="case-hero">
-    <a class="back" href="../index.html#work">← All projects</a>
-    <span class="tag" style="align-self:flex-start">FEATURED · MLOPS · JUN–OCT 2026</span>
-    <h1>Sentinel-AI: a model that <span class="mark">heals itself</span></h1>
-    <p class="lead">Models degrade silently when the world changes. Sentinel-AI closes the loop: detect drift, decide, retrain a challenger, prove it's better, promote it, and explain every step in plain language.</p>
-    <div class="actions">
-      <a class="btn btn-dark" href="https://github.com/mohvijayjain/Sentinel-AI" target="_blank" rel="noopener">View code</a>
-    </div>
+      <a class="pill" href="../assets/Mohvijay_Jain_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+    </nav>
   </header>
 
-  <section class="stats" aria-label="Results">
-    <div class="stat"><b>0.86</b><span>R² (RMSE ≈ 336 s)</span></div>
-    <div class="stat"><b>7.2M</b><span>reference rows</span></div>
-    <div class="stat"><b>4</b><span>promotion gates</span></div>
-    <div class="stat"><b>40s → 1s</b><span>assistant latency</span></div>
-  </section>
+  <main id="main">
+  <header class="case-top">
+    <a class="back" href="../index.html#ch-sentinel">← Contents</a>
+    <p class="label" style="margin:14px 0 0">03 · Self-healing ML monitoring · Jun – Oct 2026</p>
+    <h1>Sentinel-AI</h1>
+    <p class="dek">A model that heals itself: detect drift, retrain a challenger, prove it's better, or keep the champion.</p>
+    <div class="actions"><a class="button solid" href="https://github.com/mohvijayjain/Sentinel-AI" target="_blank" rel="noopener">View code ↗</a></div>
+  </header>
 
-  <article class="prose">
-    <h2>The setup</h2>
-    <p>The served model is a LightGBM regressor predicting NYC yellow-taxi trip duration from 11 features, trained on public NYC TLC trip records. New monthly data is checked against a 7.27M-row reference set, and challengers are judged on a fixed 200,000-row frozen test set.</p>
+  <div class="dash-page">
+    <div class="dash four" role="group" aria-label="Sentinel-AI dashboard drawn from the project's results">
+      <section class="panel"><div class="panel-h"><b>Champion model</b><span class="label">LightGBM</span></div><span class="big">R² 0.86</span><p>RMSE ≈ 336 s on NYC taxi trip duration, 11 features.</p></section>
+      <section class="panel"><div class="panel-h"><b>Reference set</b><span class="label">rows</span></div><span class="big">7.27M</span><p>New monthly data is checked against it. Challengers face a frozen 200,000-row test set.</p></section>
+      <section class="panel"><div class="panel-h"><b>Promotion gates</b><span class="label">all must pass</span></div><span class="big">4</span><p>Metric · paired bootstrap · segment · recent-data sanity.</p></section>
+      <section class="panel"><div class="panel-h"><b>API</b><span class="label">FastAPI</span></div><span class="big">14</span><p>routes, including <code>/chat</code> and Prometheus <code>/metrics</code>.</p></section>
 
-    <h2>The self-healing loop</h2>
-    <ol class="pipeline">
-      <li><b>Detect drift, three ways</b><span>Statistical (PSI, KS, JS, Wasserstein), SHAP drift (change in mean |SHAP| per feature) and prediction drift (output distribution).</span></li>
-      <li><b>Score &amp; decide</b><span>Combined score = 0.4 · statistical + 0.3 · SHAP + 0.3 · prediction → WAIT, MONITOR, ALERT or RETRAIN (≥ 0.75).</span></li>
-      <li><b>Retrain a challenger</b><span>Triggered in the background; every run tracked in MLflow.</span></li>
-      <li><b>Four validation gates</b><span>Metric (RMSE ≥ 1% better, MAE and R² no worse) · paired bootstrap, 1,000 iterations, 95% CI · segment gate (no airport or top zone more than 10% worse) · recent-data sanity check.</span></li>
-      <li><b>Promote or reject</b><span>Pass all four and the MLflow "Champion" alias moves; fail any and the champion stays. Every attempt is written to PostgreSQL.</span></li>
-      <li><b>Explain</b><span>Each run is indexed into ChromaDB so a RAG assistant can answer "why did this retrain get rejected?" with cited sources.</span></li>
-    </ol>
+      <section class="panel wide">
+        <div class="panel-h"><b>Drift score → decision</b><span class="label">0.4 · stat + 0.3 · SHAP + 0.3 · pred</span></div>
+        <svg class="chart" viewBox="0 0 520 96" role="img" aria-label="Combined drift score weights 0.4 statistical, 0.3 SHAP and 0.3 prediction. Decisions: wait, monitor, alert, and retrain at 0.75 or above.">
+          <rect x="0" y="12" width="208" height="28" fill="#181818"/><rect x="208" y="12" width="156" height="28" fill="#FFDD45" stroke="#181818"/><rect x="364" y="12" width="156" height="28" fill="#F8F7F2" stroke="#181818"/>
+          <text x="8" y="31" style="fill:#F8F7F2">statistical 0.4</text><text x="216" y="31" class="lbl">SHAP drift 0.3</text><text x="372" y="31" class="lbl">prediction drift 0.3</text>
+          <line x1="390" y1="2" x2="390" y2="60" stroke="#181818" stroke-dasharray="3 3"/><text x="394" y="58" class="lbl">≥ 0.75</text>
+          <line x1="0" y1="70" x2="520" y2="70" stroke="#d8d5ca"/>
+          <text x="0" y="88">WAIT</text><text x="120" y="88">MONITOR</text><text x="260" y="88">ALERT</text><text x="410" y="88" class="lbl">RETRAIN</text>
+        </svg>
+      </section>
+      <section class="panel wide">
+        <div class="panel-h"><b>Assistant latency, before and after</b><span class="label">seconds</span></div>
+        <svg class="chart" viewBox="0 0 520 96" role="img" aria-label="Before the fix, answers took 39 to 46 seconds, past a 25-second timeout. After, about 1 to 2 seconds.">
+          <text x="0" y="12">before · reasoning on</text>
+          <rect x="0" y="18" width="440" height="20" fill="#181818"/><rect x="440" y="18" width="80" height="20" fill="#181818" opacity=".35"/><text x="446" y="12" class="lbl">39–46 s</text>
+          <line x1="282" y1="8" x2="282" y2="90" stroke="#c0392b" stroke-dasharray="4 3"/><text x="286" y="62" style="fill:#a32d22">25 s timeout</text>
+          <text x="0" y="62">after</text>
+          <rect x="0" y="68" width="22" height="20" fill="#FFDD45" stroke="#181818"/><text x="30" y="83" class="lbl">~1–2 s</text>
+        </svg>
+      </section>
+      <section class="panel wide">
+        <div class="panel-h"><b>Last retrain attempt</b><span class="label">error, s · lower is better</span></div>
+        <svg class="chart" viewBox="0 0 520 70" role="img" aria-label="Champion error 326.6 seconds, challenger 347.6 seconds. The challenger was rejected.">
+          <text x="0" y="12">champion</text><rect x="0" y="18" width="430" height="16" fill="#181818"/><text x="438" y="31" class="lbl">326.6</text>
+          <text x="0" y="50">challenger</text><rect x="0" y="54" width="458" height="16" fill="#F8F7F2" stroke="#181818"/><text x="466" y="67" class="lbl">347.6</text>
+        </svg>
+        <span class="stamp">Rejected · champion stays</span>
+      </section>
+      <section class="panel wide">
+        <div class="panel-h"><b>The loop</b><span class="label">each step tracked</span></div>
+        <ol class="flow" style="margin:0">
+          <li><b>Detect</b><span>Statistical, SHAP and prediction drift.</span></li>
+          <li><b>Decide</b><span>Combined score → WAIT, MONITOR, ALERT or RETRAIN.</span></li>
+          <li><b>Retrain &amp; gate</b><span>Challenger in the background, logged to MLflow; four gates.</span></li>
+          <li><b>Promote or reject, then explain</b><span>Alias moves only on a pass; every run is indexed for the RAG assistant.</span></li>
+        </ol>
+      </section>
+      <div class="dash-foot"><span>stack <b>LightGBM · SHAP · MLflow · FastAPI · PostgreSQL · ChromaDB · NVIDIA Nemotron · React · Docker · Caddy · AWS EC2</b></span></div>
+    </div>
+  </div>
 
-    <h2>The 40-second bug</h2>
-    <p>The assistant (NVIDIA Nemotron, top-5 retrieval with a 0.85 cosine-distance cutoff) was returning errors on <code>/chat</code>. The cause: the model's reasoning mode added 1,200–1,800 hidden tokens per answer, pushing responses to 39–46 seconds, past the 25-second timeout. Turning reasoning off for this grounded, retrieval-only task brought answers to about 1–2 seconds. Tests now pin that setting and the bounded timeout-and-retry behaviour.</p>
-
-    <h2>Engineering decisions</h2>
-    <ul>
-      <li><b>A segment gate.</b> A better average can hide a broken JFK or LaGuardia segment; the gate blocks that.</li>
-      <li><b>Calibrated relevance cutoff.</b> The 0.85 distance threshold came from measured distances: relevant 0.35–0.72, off-topic 0.93–1.04.</li>
-      <li><b>Safe stop.</b> A stop flag is checked between stages, with a final check before any database write, so a cancelled run saves nothing.</li>
-      <li><b>Honest outcomes.</b> So far the gates have rejected challengers (347.6 s vs 326.6 s error), which is the system doing its job.</li>
-    </ul>
-
-    <h2>API &amp; deployment</h2>
-    <p>14 FastAPI routes: prediction, model info, monitoring history, drifted features, retraining events, CSV/Parquet upload runs, <code>/chat</code> and Prometheus <code>/metrics</code>. A React + TypeScript dashboard (Recharts, TanStack Query) sits on top. It runs on one AWS EC2 instance with Docker Compose (API, PostgreSQL, MLflow, Caddy): only Caddy is exposed, with automatic HTTPS, and it injects the API key so it never reaches the browser. Around 40 pytest test files cover the pipeline.</p>
-
-    <h2>Stack</h2>
-    <ul class="chips"><li>Python</li><li>LightGBM</li><li>SHAP</li><li>MLflow</li><li>FastAPI</li><li>PostgreSQL</li><li>ChromaDB</li><li>NVIDIA Nemotron</li><li>React</li><li>Docker</li><li>Caddy</li><li>AWS EC2</li></ul>
-  </article>
-
+  <div class="article" style="margin-top:24px">
+      <section><h2>Setup</h2><div class="body">
+        <p>The served model is a LightGBM regressor predicting NYC yellow-taxi trip duration from 11 features, trained on public NYC TLC trip records. New monthly data is checked against a 7.27M-row reference set, and challengers are judged on a fixed 200,000-row frozen test set.</p>
+      </div></section>
+      <section><h2>The gates</h2><div class="body">
+        <ul>
+          <li><b>Metric:</b> RMSE at least 1% better, MAE and R² no worse.</li>
+          <li><b>Paired bootstrap:</b> 1,000 iterations, 95% confidence interval.</li>
+          <li><b>Segment gate:</b> no airport or top zone more than 10% worse. A better average can hide a broken JFK or LaGuardia segment.</li>
+          <li><b>Recent-data sanity check.</b></li>
+        </ul>
+        <p>Pass all four and the MLflow "Champion" alias moves; fail any and the champion stays. Every attempt is written to PostgreSQL. So far the gates have rejected challengers (347.6 s vs 326.6 s error), which is the system doing its job.</p>
+      </div></section>
+      <section><h2>The 40-second bug</h2><div class="body">
+        <p>The assistant (NVIDIA Nemotron, top-5 retrieval with a 0.85 cosine-distance cutoff) was returning errors on <code>/chat</code>. The model's reasoning mode added 1,200–1,800 hidden tokens per answer, pushing responses to 39–46 seconds, past the 25-second timeout. Turning reasoning off for this grounded, retrieval-only task brought answers to <span class="anno">about 1–2 seconds<svg class="scribble yellow draw" viewBox="0 0 120 50" preserveAspectRatio="none" style="left:-12px;top:-10px;width:calc(100% + 24px);height:calc(100% + 20px)" aria-hidden="true"><path pathLength="100" style="--len:100" vector-effect="non-scaling-stroke" d="M14 30 C 8 12, 50 4, 78 6 C 108 8, 118 20, 112 34 C 104 48, 62 50, 36 46 C 12 42, 4 30, 18 18 C 26 12, 40 9, 52 8"/></svg></span>. Tests now pin that setting and the bounded timeout-and-retry behaviour.</p>
+      </div></section>
+      <section><h2>Decisions</h2><div class="body">
+        <ul>
+          <li><b>Calibrated relevance cutoff.</b> The 0.85 distance threshold came from measured distances: relevant 0.35–0.72, off-topic 0.93–1.04.</li>
+          <li><b>Safe stop.</b> A stop flag is checked between stages, with a final check before any database write, so a cancelled run saves nothing.</li>
+        </ul>
+      </div></section>
+      <section><h2>Deployment</h2><div class="body">
+        <p>A React + TypeScript dashboard (Recharts, TanStack Query) sits on 14 FastAPI routes. It runs on one AWS EC2 instance with Docker Compose (API, PostgreSQL, MLflow, Caddy): only Caddy is exposed, with automatic HTTPS, and it injects the API key so it never reaches the browser. Around 40 pytest test files cover the pipeline.</p>
+      </div></section>
+  </div>
   </main>
 
-  <footer class="cta">
-    <h2>Want the details?</h2>
-    <a href="mailto:mohvijayjain12@gmail.com">mohvijayjain12@gmail.com</a>
+  <footer class="colophon">
+    <div>
+      <h2>Want the details?</h2>
+      <a class="mail" href="mailto:mohvijayjain12@gmail.com">mohvijayjain12@gmail.com</a>
+    </div>
+    <div>
+      <p><a href="../index.html#work">← Back to all five chapters</a></p>
+      <div class="links">
+        <a href="https://github.com/mohvijayjain" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/mohvijayjn/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="../assets/Mohvijay_Jain_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      </div>
+    </div>
+    <div class="small-print label"><span>Set in Fraunces, Inter &amp; JetBrains Mono</span><span>Mohvijay Jain · 2026</span></div>
   </footer>
 </div>
+<script src="../site.js?v=1"></script>
 </body>
 </html>
