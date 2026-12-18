@@ -106,6 +106,7 @@
         .then(function (res) {
           if (!res.ok || String(res.j.success) !== "true") { if (window.console) console.warn("Web3Forms:", res.j && res.j.message); throw new Error("send failed"); }
           form.reset();
+          document.dispatchEvent(new Event("portfolio:contact-sent"));
           status.className = "form-status ok";
           status.textContent = "Thanks, your message is on its way. I'll reply soon.";
         })
@@ -145,4 +146,85 @@
     });
     window.addEventListener("resize", hide);
   });
+
+  // Only the published portfolio loads GA4, and only after opt-in.
+  function setupAnalytics() {
+    var id = "G-5S9FY9VKJC"; // GA4 web stream measurement ID
+    if (!id || location.hostname !== "mohvijayjain.github.io") return;
+    var key = "portfolio-analytics";
+    var enabled = false;
+    var choice;
+    try { choice = localStorage.getItem(key); } catch (_) {}
+
+    function tag() { window.dataLayer.push(arguments); }
+    function start() {
+      if (enabled) return;
+      enabled = true;
+      window.dataLayer = window.dataLayer || [];
+      tag("consent", "default", {
+        analytics_storage: "granted", ad_storage: "denied",
+        ad_user_data: "denied", ad_personalization: "denied"
+      });
+      tag("js", new Date());
+      tag("config", id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+      var script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+      document.head.appendChild(script);
+    }
+    function track(event) {
+      if (enabled) tag("event", event);
+    }
+
+    var settings = document.createElement("button");
+    settings.className = "analytics-settings";
+    settings.textContent = "Analytics settings";
+    document.querySelector(".small-print").appendChild(settings);
+    var panel = document.createElement("aside");
+    panel.className = "analytics-choice";
+    panel.setAttribute("aria-label", "Analytics preferences");
+    panel.innerHTML = '<p>Allow Google Analytics cookies to measure visits, project views and link clicks? You can change this in the footer.</p><button type="button">Decline</button><button type="button">Allow</button>';
+    panel.hidden = choice === "yes" || choice === "no";
+    document.body.appendChild(panel);
+    var buttons = panel.querySelectorAll("button");
+    settings.onclick = function () { panel.hidden = false; buttons[0].focus(); };
+    function choose(value) {
+      try { localStorage.setItem(key, value); } catch (_) {}
+      panel.hidden = true;
+      if (value === "yes") start();
+      else if (enabled) {
+        enabled = false;
+        window["ga-disable-" + id] = true;
+        tag("consent", "update", { analytics_storage: "denied" });
+        document.cookie.split(";").forEach(function (cookie) {
+          var name = cookie.trim().split("=")[0];
+          if (name === "_ga" || name === "_ga_" + id.slice(2)) {
+            document.cookie = name + "=; Max-Age=0; Path=/; Domain=" + location.hostname;
+          }
+        });
+        location.reload();
+      }
+    }
+    buttons[0].onclick = function () { choose("no"); };
+    buttons[1].onclick = function () { choose("yes"); };
+    if (choice === "yes") start();
+
+    var projects = { "ch-scholarrag": "scholarrag", "ch-sentinel": "vigil",
+      "ch-munim": "munim", "ch-geosight": "geosight", "ch-netrax": "netrax" };
+    document.querySelectorAll("details.ch-item").forEach(function (item) {
+      item.addEventListener("toggle", function () {
+        if (item.open && projects[item.id]) track("open_" + projects[item.id]);
+      });
+    });
+    document.addEventListener("click", function (e) {
+      var link = e.target.closest("a[href]");
+      if (!link) return;
+      if (link.pathname.endsWith("/Mohvijay_Jain_Resume.pdf")) track("resume_click");
+      else if (link.hostname === "github.com") track("github_click");
+      else if (link.hostname === "www.linkedin.com") track("linkedin_click");
+      else if (link.protocol === "mailto:") track("email_click");
+    });
+    document.addEventListener("portfolio:contact-sent", function () { track("contact_success"); });
+  }
+  setupAnalytics();
 })();

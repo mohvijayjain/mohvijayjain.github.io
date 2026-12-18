@@ -489,3 +489,10 @@ table.results { width: 100%; border-collapse: collapse; font: 400 16px var(--ser
   .masthead .menu, .skip { display: none; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Optional analytics */
+.analytics-settings { background: none; color: inherit; font: inherit; padding: 0; border: 0; text-decoration: underline; cursor: pointer; }
+.analytics-choice { position: fixed; z-index: 20; bottom: 16px; right: 16px; width: min(360px, 100vw - 32px); background: var(--paper); color: var(--ink); border: 1px solid var(--ink); box-shadow: 4px 4px var(--hi); padding: 16px; font: 400 14px/1.45 var(--sans); }
+.analytics-choice p { margin: 0 0 12px; }
+.analytics-choice button { padding: 8px 18px; margin-right: 10px; font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 99px; cursor: pointer; }
+.analytics-choice button:is(:hover, :focus-visible) { background: var(--hi); }
