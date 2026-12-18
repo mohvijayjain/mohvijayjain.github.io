@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -49,7 +49,7 @@
   <section class="hero" aria-labelledby="hero-h">
     <div>
       <h1 id="hero-h">Mohvijay Jain<em>.</em></h1>
-      <p class="dek">I build AI systems, <span class="anno">measure where they fail<svg class="scribble yellow draw" viewBox="0 0 300 16" preserveAspectRatio="none" style="left:-2%;bottom:-10px;width:104%;height:14px" aria-hidden="true"><path pathLength="100" style="--len:100" vector-effect="non-scaling-stroke" d="M2 9 C 50 3, 95 13, 150 7 S 250 4, 298 8"/></svg></span>, and make them better.</p>
+      <p class="dek">I build AI systems, <span class="anno">measure where they fail,<svg class="scribble yellow draw" viewBox="0 0 300 16" preserveAspectRatio="none" style="left:-2%;bottom:-10px;width:100%;height:14px" aria-hidden="true"><path pathLength="100" style="--len:100" vector-effect="non-scaling-stroke" d="M2 9 C 50 3, 95 13, 150 7 S 250 4, 298 8"/></svg></span> and make them better.</p>
       <p class="now">Currently an <b>ML research intern at Yoga Flow</b>, and building <b>Munim</b>, a WhatsApp payment assistant for a family hardware shop.</p>
     </div>
     <div class="hero-side">
@@ -383,7 +383,29 @@
   <footer id="contact" class="colophon">
     <div>
       <h2>Write to me.</h2>
-      <a class="mail" href="mailto:mohvijayjain12@gmail.com">mohvijayjain12@gmail.com</a>
+      <form class="contact-form" id="contact-form" action="https://formsubmit.co/mohvijayjain12@gmail.com" method="POST">
+        <div class="field">
+          <label for="cf-name">Your name</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120">
+        </div>
+        <div class="field">
+          <label for="cf-email">Your email</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200">
+        </div>
+        <div class="field">
+          <label for="cf-msg">Message</label>
+          <textarea id="cf-msg" name="message" required maxlength="5000"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="cf-honey">Leave this empty</label><input id="cf-honey" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="_subject" value="New message from your portfolio">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <div class="row">
+          <button type="submit">Send message</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <p class="mail-alt">Or email me directly: <a href="mailto:mohvijayjain12@gmail.com">mohvijayjain12@gmail.com</a></p>
     </div>
     <div>
       <p>Open to AI engineer, forward-deployed engineer and SDE internships.</p>
@@ -397,6 +419,6 @@
     <div class="small-print label"><span>Set in Fraunces, Inter &amp; JetBrains Mono</span><span>Mohvijay Jain · 2026</span></div>
   </footer>
 </div>
-<script src="site.js?v=1"></script>
+<script src="site.js?v=2"></script>
 </body>
 </html>
