@@ -88,7 +88,7 @@
           <li><span class="when">Nov 2026</span><div><b>The planned model disappeared.</b> Llama 3.3 70B was no longer on NVIDIA's API. I listed the live catalogue, picked Nemotron 3.5 Lightning, and kept the provider behind one setting so the next swap is a config change.</div></li>
           <li><span class="when">Nov 2026</span><div><b>Empty replies from a reasoning model.</b> It spent its whole token budget thinking and returned no JSON. Schema-constrained decoding made it worse. Turning thinking off fixed it and took extraction from about 8 s to about 2 s.</div></li>
           <li><span class="when">Nov 2026</span><div><b>One wrong answer out of 20.</b> The LLM put "monday ki payment" on the wrong date. Weekday maths moved into the rules parser, which is exact. The score went from 19/20 to 20/20, with a test so "sun, aaj ka total" (sun = listen) isn't read as Sunday. <a href="../engineering-notes.html#monday-date">Note 02 →</a></div></li>
-          <li><span class="when">Nov 2026</span><div><b>Messages accepted, never delivered.</b> Meta returned 200 but nothing arrived. Logging delivery reports surfaced error 131031 (account locked pending business verification), so I started verification with the shop's GST registration. <a href="../engineering-notes.html#meta-200">Note 03 →</a></div></li>
+          <li><span class="when">Nov 2026</span><div><b>Messages accepted, never delivered.</b> Meta returned 200 but nothing arrived. Logging delivery reports surfaced error 131031 (account locked pending business verification), so I started verification with the shop's GST registration.</div></li>
         </ul>
       </div></section>
       <section><h2>Decisions</h2><div class="body">
