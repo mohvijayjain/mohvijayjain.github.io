@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../styles.css?v=9">
+<link rel="stylesheet" href="../styles.css?v=20">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,8 +32,9 @@
       <span>Mohvijay Jain<small>Chapter 03 · Sentinel-AI</small></span>
     </a>
     <nav class="menu" aria-label="Main">
-      <a href="../index.html#work">Work</a>
-      <a href="../index.html#broken">Broken &amp; fixed</a>
+      <a href="../index.html#work" aria-current="true">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../engineering-notes.html"><span class="long">Engineering </span>Notes</a>
       <a href="../index.html#contact">Contact</a>
       <a class="pill" href="../assets/Mohvijay_Jain_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
     </nav>
@@ -41,7 +42,7 @@
 
   <main id="main">
   <header class="case-top">
-    <a class="back" href="../index.html#ch-sentinel">← Contents</a>
+    <a class="back" href="../index.html#work">← Contents</a>
     <p class="label" style="margin:14px 0 0">03 · Self-healing ML monitoring · Jun – Oct 2026</p>
     <h1>Sentinel-AI</h1>
     <p class="dek">A model that heals itself: detect drift, retrain a challenger, prove it's better, or keep the champion.</p>
@@ -111,6 +112,7 @@
       </div></section>
       <section><h2>The 40-second bug</h2><div class="body">
         <p>The assistant (NVIDIA Nemotron, top-5 retrieval with a 0.85 cosine-distance cutoff) was returning errors on <code>/chat</code>. The model's reasoning mode added 1,200–1,800 hidden tokens per answer, pushing responses to 39–46 seconds, past the 25-second timeout. Turning reasoning off for this grounded, retrieval-only task brought answers to <span class="anno">about 1–2 seconds<svg class="scribble yellow draw" viewBox="0 0 120 50" preserveAspectRatio="none" style="left:-12px;top:-10px;width:calc(100% + 24px);height:calc(100% + 20px)" aria-hidden="true"><path pathLength="100" style="--len:100" vector-effect="non-scaling-stroke" d="M14 30 C 8 12, 50 4, 78 6 C 108 8, 118 20, 112 34 C 104 48, 62 50, 36 46 C 12 42, 4 30, 18 18 C 26 12, 40 9, 52 8"/></svg></span>. Tests now pin that setting and the bounded timeout-and-retry behaviour.</p>
+        <p><a href="../engineering-notes.html#slow-assistant">Also in the engineering notes →</a></p>
       </div></section>
       <section><h2>Decisions</h2><div class="body">
         <ul>
@@ -140,6 +142,6 @@
     <div class="small-print label"><span>Set in Fraunces, Inter &amp; JetBrains Mono</span><span>Mohvijay Jain · 2026</span></div>
   </footer>
 </div>
-<script src="../site.js?v=2"></script>
+<script src="../site.js?v=6"></script>
 </body>
 </html>

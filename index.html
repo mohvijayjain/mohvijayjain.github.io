@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,10 +36,10 @@
       <span>Mohvijay Jain<small>Field notes · AI engineering</small></span>
     </a>
     <nav class="menu" aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#broken">Broken &amp; fixed</a>
-      <a href="#cv">Experience</a>
-      <a href="#contact">Contact</a>
+      <a href="#work" data-spy="work">Work</a>
+      <a href="#experience" data-spy="experience">Experience</a>
+      <a href="engineering-notes.html"><span class="long">Engineering </span>Notes</a>
+      <a href="#contact" data-spy="contact">Contact</a>
       <a class="pill" href="assets/Mohvijay_Jain_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
     </nav>
   </header>
@@ -65,259 +65,231 @@
     </div>
   </section>
 
-  <!-- Contents -->
+  <!-- Contents: each row opens its chapter -->
   <section id="work" class="part" aria-labelledby="contents-h">
     <div class="part-head">
       <h2 id="contents-h">Contents</h2>
-      <p>Five projects, five chapters. Each one is told the way it actually works: a conversation, a paper, a dashboard, a map, a study.</p>
+      <p class="label toc-hint">Open a chapter · five projects</p>
     </div>
     <ol class="contents">
-      <li><a href="#ch-munim"><span class="no">01</span><span class="t">Munim <i>· the shop's nightly hisaab, on WhatsApp</i></span><span class="roles">FDE</span></a></li>
-      <li><a href="#ch-scholarrag"><span class="no">02</span><span class="t">ScholarRAG <i>· measuring what RAG gets right</i></span><span class="roles">AI engineer</span></a></li>
-      <li><a href="#ch-sentinel"><span class="no">03</span><span class="t">Sentinel-AI <i>· a model that heals itself</i></span><span class="roles">AI · SDE</span></a></li>
-      <li><a href="#ch-geosight"><span class="no">04</span><span class="t">GeoSight <i>· reading land cover from space</i></span><span class="roles">SDE · team lead</span></a></li>
-      <li><a href="#ch-netrax"><span class="no">05</span><span class="t">NetraX <i>· quantum-assisted eye screening</i></span><span class="roles">AI · research</span></a></li>
+      <li>
+        <details class="ch-item" id="ch-munim">
+          <summary><span class="no">01</span><span class="t">Munim <i>· the shop's nightly hisaab, on WhatsApp</i></span><span class="roles">FDE</span><span class="tog" aria-hidden="true"></span></summary>
+          <article class="chapter" aria-labelledby="munim-h">
+        <header class="ch-head">
+          <h3 id="munim-h" class="sr-only">Munim</h3>
+          <span class="label">Forward-deployed · Nov 2026 – present · in progress</span>
+        </header>
+        <div class="ch-body layout-munim">
+          <div class="ch-copy">
+            <p>At a family hardware shop, UPI payments land on whichever phone is at the counter, and every night each person calls the owner to read out what they received. Munim is the WhatsApp assistant I'm building to replace those calls.</p>
+            <p>Workers forward payment screenshots; OCR runs on our own server and payment IDs are masked before any LLM sees the text. Totals are computed in SQL, never by the model. Built and tested; the pilot starts once Meta's business verification clears.</p>
+            <div class="facts">
+              <div><b>20/20</b><span>Hinglish questions</span></div>
+              <div><b>~2 s</b><span>LLM extraction</span></div>
+              <div><b>49</b><span>automated tests</span></div>
+              <div><b>0</b><span>payment IDs sent to the cloud</span></div>
+            </div>
+            <p class="stack-line">FastAPI · WhatsApp Cloud API · RapidOCR · NVIDIA Nemotron · SQLite</p>
+            <a class="read" href="projects/munim.html">Read the deployment story</a>
+          </div>
+          <figure class="phone" aria-label="Illustrative mockup of a conversation with Munim, using sample data">
+            <div class="phone-top"><i aria-hidden="true">M</i><div><b>Munim</b><small>WhatsApp · shop assistant</small></div></div>
+            <div class="bubbles">
+              <div class="bubble me">26 nov ki payment nikal ke de<small>21:04</small></div>
+              <div class="bubble bot"><b>Payments · 26 Nov</b><br>Total ₹3,000 (3)<br>Worker A ₹2,000 (2)<br>Worker B ₹1,000 (1)<small>21:04</small></div>
+              <div class="bubble bot">New worker wants to join: #1 Worker C<br>approve 1 · reject 1<small>21:05</small></div>
+              <div class="bubble me">approve 1<small>21:05</small></div>
+            </div>
+            <figcaption>Illustrative mockup · sample data, not a real conversation</figcaption>
+          </figure>
+        </div>
+          </article>
+        </details>
+      </li>
+      <li>
+        <details class="ch-item" id="ch-scholarrag">
+          <summary><span class="no">02</span><span class="t">ScholarRAG <i>· measuring what RAG gets right</i></span><span class="roles">AI engineer</span><span class="tog" aria-hidden="true"></span></summary>
+          <article class="chapter" aria-labelledby="srag-h">
+        <header class="ch-head">
+          <h3 id="srag-h" class="sr-only">ScholarRAG</h3>
+          <span class="label">Retrieval-augmented generation · Aug 2026</span>
+        </header>
+        <div class="ch-body layout-paper">
+          <div class="paper">
+            <div class="paper-meta"><span>arXiv-style summary · not a publication</span><span>github.com/mohvijayjain/ScholarRAG</span></div>
+            <h4>ScholarRAG: Measuring What a RAG System Gets Right</h4>
+            <p class="authors">M. Jain</p>
+            <p class="abs-h">Abstract</p>
+            <p>Answers questions only from uploaded research papers and cites <span class="hl">paper, section and page</span> for every claim<span class="cite">[1]</span>. Retrieval blends vector search and BM25 (60 / 40)<span class="cite">[2]</span>; a BGE cross-encoder passes the top four chunks to Llama 3.1 70B. On 100 hand-written questions over 19 ML papers, RAGAS scores <span class="anno"><span class="hl">faithfulness 0.80</span><svg class="scribble draw" viewBox="0 0 120 50" preserveAspectRatio="none" style="left:-10px;top:-9px;width:calc(100% + 20px);height:calc(100% + 18px)" aria-hidden="true"><path pathLength="100" style="--len:100" vector-effect="non-scaling-stroke" d="M14 30 C 8 12, 50 4, 78 6 C 108 8, 118 20, 112 34 C 104 48, 62 50, 36 46 C 12 42, 4 30, 18 18 C 26 12, 40 9, 52 8"/></svg></span>, context precision 0.71 and recall 0.70<span class="cite">[3]</span>. Answer relevancy (0.52) is the weakest score, and the next fix.</p>
+            <p class="refs" style="font-size:13px;color:var(--ink-3);margin:14px 0 0;text-align:left">[1] headings carried across page breaks · [2] MMR k=15 + BM25 k=15 · [3] judged by Llama 3.1 70B; 98 of 100 questions scored</p>
+          </div>
+          <aside class="margin-notes" aria-label="Margin notes">
+            <div class="note-hand"><span class="hand">answers stay on the source ↑</span><p>Claims are backed by the retrieved text.</p></div>
+            <div class="note-hand"><span class="hand">weakest score, shown anyway</span><p>Published next to the good numbers.</p></div>
+            <a class="read" href="projects/scholarrag.html">Read the technical write-up</a>
+          </aside>
+        </div>
+          </article>
+        </details>
+      </li>
+      <li>
+        <details class="ch-item" id="ch-sentinel">
+          <summary><span class="no">03</span><span class="t">Sentinel-AI <i>· a model that heals itself</i></span><span class="roles">AI · SDE</span><span class="tog" aria-hidden="true"></span></summary>
+          <article class="chapter" aria-labelledby="sent-h">
+        <header class="ch-head">
+          <h3 id="sent-h" class="sr-only">Sentinel-AI</h3>
+          <span class="label">Self-healing ML monitoring · Jun – Oct 2026</span>
+        </header>
+        <div class="ch-body layout-dash">
+          <div class="dash" role="group" aria-label="Sentinel-AI results drawn as a dashboard">
+            <section class="panel">
+              <div class="panel-h"><b>Drift score</b><span class="label">weights</span></div>
+              <svg class="chart" viewBox="0 0 300 92" role="img" aria-label="Combined drift score: 0.4 statistical, 0.3 SHAP, 0.3 prediction. Retrain at 0.75 or above.">
+                <rect x="0" y="14" width="120" height="26" fill="#181818"/>
+                <rect x="120" y="14" width="90" height="26" fill="#FFDD45" stroke="#181818"/>
+                <rect x="210" y="14" width="90" height="26" fill="#F8F7F2" stroke="#181818"/>
+                <text x="6" y="31" style="fill:#F8F7F2">stat 0.4</text><text x="126" y="31" class="lbl">SHAP 0.3</text><text x="216" y="31" class="lbl">pred 0.3</text>
+                <line x1="225" y1="4" x2="225" y2="56" stroke="#181818" stroke-dasharray="3 3"/>
+                <text x="229" y="10" class="lbl">0.75</text>
+                <line x1="0" y1="64" x2="300" y2="64" stroke="#d8d5ca"/>
+                <text x="0" y="80">WAIT</text><text x="70" y="80">MONITOR</text><text x="156" y="80">ALERT</text><text x="232" y="80" class="lbl">RETRAIN</text>
+              </svg>
+              <p>Statistical, SHAP and prediction drift scored together; 0.75 or more triggers a challenger.</p>
+            </section>
+            <section class="panel">
+              <div class="panel-h"><b>Assistant latency</b><span class="label">/chat</span></div>
+              <svg class="chart" viewBox="0 0 300 92" role="img" aria-label="Assistant answers took 39 to 46 seconds before the fix and about 1 to 2 seconds after.">
+                <text x="0" y="12">before</text>
+                <rect x="0" y="18" width="254" height="18" fill="#181818"/><rect x="254" y="18" width="46" height="18" fill="#181818" opacity=".35"/>
+                <text x="236" y="12" class="lbl">39–46 s</text>
+                <text x="0" y="58">after</text>
+                <rect x="0" y="64" width="13" height="18" fill="#FFDD45" stroke="#181818"/>
+                <text x="20" y="78" class="lbl">~1–2 s</text>
+              </svg>
+              <p>Reasoning tokens pushed answers past a 25 s timeout. Off for this grounded task.</p>
+            </section>
+            <section class="panel">
+              <div class="panel-h"><b>Last retrain</b><span class="label">error, s</span></div>
+              <svg class="chart" viewBox="0 0 300 92" role="img" aria-label="Challenger error 347.6 seconds against champion 326.6 seconds, so the challenger was rejected.">
+                <text x="0" y="12">champion</text>
+                <rect x="0" y="18" width="245" height="18" fill="#181818"/><text x="250" y="32" class="lbl">326.6</text>
+                <text x="0" y="58">challenger</text>
+                <rect x="0" y="64" width="261" height="18" fill="#F8F7F2" stroke="#181818"/><text x="266" y="78" class="lbl">347.6</text>
+              </svg>
+              <span class="stamp">Rejected by gates</span>
+            </section>
+            <div class="dash-foot"><span>model <b>LightGBM</b></span><span>R² <b>0.86</b></span><span>reference <b>7.2M rows</b></span><span>promotion gates <b>4</b></span><span>stack <b>MLflow · FastAPI · PostgreSQL · Docker · AWS EC2</b></span></div>
+          </div>
+          <div class="ch-copy">
+            <p>Sentinel-AI watches a NYC taxi trip-duration model, scores drift three ways, retrains a challenger in the background and promotes it only if it passes four validation gates. So far the gates have rejected challengers, which is the system doing its job. A RAG assistant explains every decision; fixing its 40-second answers is <a href="engineering-notes.html#slow-assistant">engineering note 01</a>.</p>
+            <a class="read" href="projects/sentinel-ai.html">Explore the case study</a>
+          </div>
+        </div>
+          </article>
+        </details>
+      </li>
+      <li>
+        <details class="ch-item" id="ch-geosight">
+          <summary><span class="no">04</span><span class="t">GeoSight <i>· reading land cover from space</i></span><span class="roles">SDE · team lead</span><span class="tog" aria-hidden="true"></span></summary>
+          <article class="chapter" aria-labelledby="geo-h">
+        <header class="ch-head">
+          <h3 id="geo-h" class="sr-only">GeoSight</h3>
+          <span class="label">Satellite segmentation · team lead · Jan – May 2026</span>
+        </header>
+        <div class="ch-body layout-geo">
+          <div class="ch-copy">
+            <p>Draw an area on a map; GeoSight pulls a cloud-filtered Sentinel-2 composite, labels every 10 m pixel and extracts a routable road graph. I led the team and owned research and model training.</p>
+            <div class="facts">
+              <div><b>69,614</b><span>Sentinel-2 tiles</span></div>
+              <div><b>6</b><span>spectral bands</span></div>
+              <div><b>10 m</b><span>per pixel</span></div>
+            </div>
+            <p class="stack-line">PyTorch · U-Net++ · Google Earth Engine · networkx · Flask · React · Leaflet</p>
+            <a class="read" href="projects/geosight.html">See the case study</a>
+          </div>
+          <div>
+            <figure class="compare">
+              <img src="assets/geosight-satellite.webp" alt="Sentinel-2 satellite image of a river winding through farmland and villages" width="637" height="484" loading="lazy">
+              <img class="after" src="assets/geosight-landcover.webp" alt="The same area segmented into rural land, water and urban patches" width="637" height="484" loading="lazy">
+              <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the satellite image with the predicted land cover">
+              <span class="handle" aria-hidden="true"></span>
+              <span class="tag l" aria-hidden="true">Sentinel-2 input</span>
+              <span class="tag r" aria-hidden="true">Predicted land cover</span>
+            </figure>
+            <div class="compare-cap label"><span>Drag the handle · or use arrow keys</span><span>rural · water · urban</span></div>
+          </div>
+        </div>
+          </article>
+        </details>
+      </li>
+      <li>
+        <details class="ch-item" id="ch-netrax">
+          <summary><span class="no">05</span><span class="t">NetraX <i>· quantum-assisted eye screening</i></span><span class="roles">AI · research</span><span class="tog" aria-hidden="true"></span></summary>
+          <article class="chapter" aria-labelledby="netra-h">
+        <header class="ch-head">
+          <h3 id="netra-h" class="sr-only">NetraX</h3>
+          <span class="label">Quantum ML · team project · Smart India Hackathon</span>
+        </header>
+        <div class="ch-body layout-pub">
+          <div class="ch-copy">
+            <p>A diabetic-retinopathy screening tool for rural health centres, built as a team. My part was the hybrid quantum-classical classifier.</p>
+            <p class="stack-line">PyTorch · PennyLane · DINOv2 · FastAPI · React</p>
+            <a class="read" href="projects/netrax.html">Read the study</a>
+          </div>
+          <div class="pub">
+            <div class="abs"><b>Abstract</b><p>DINOv2 features (1,536 per image) are reduced by PCA to four, one per qubit, and passed through a 4-qubit, 4-layer PennyLane circuit inside PyTorch. A linear head maps the outputs to five retinopathy grades.</p></div>
+            <div class="pub-cols one">
+              <div>
+                <h5><span>1</span>Result</h5>
+                <table class="booktabs">
+                  <caption>Table 1 · kappa on the team's evaluation · team ranked 61 of 561 at SIH</caption>
+                  <thead><tr><th>Model</th><th class="n">Kappa</th></tr></thead>
+                  <tbody>
+                    <tr><td>Baseline</td><td class="n">0.642</td></tr>
+                    <tr><td>Hybrid quantum-classical</td><td class="n"><span class="anno"><b>0.725</b><svg class="scribble yellow draw" viewBox="0 0 120 50" preserveAspectRatio="none" style="left:-14px;top:-10px;width:calc(100% + 28px);height:calc(100% + 20px)" aria-hidden="true"><path pathLength="100" style="--len:100" vector-effect="non-scaling-stroke" d="M14 30 C 8 12, 50 4, 78 6 C 108 8, 118 20, 112 34 C 104 48, 62 50, 36 46 C 12 42, 4 30, 18 18 C 26 12, 40 9, 52 8"/></svg></span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+          </article>
+        </details>
+      </li>
     </ol>
   </section>
 
-  <!-- 01 Munim -->
-  <article id="ch-munim" class="chapter reveal" aria-labelledby="munim-h">
-    <header class="ch-head">
-      <span class="ch-no" aria-hidden="true">01</span>
-      <h3 id="munim-h">Munim</h3>
-      <span class="label">Forward-deployed · Nov 2026 – present · in progress</span>
-    </header>
-    <div class="ch-body layout-munim">
-      <div class="ch-copy">
-        <p>Customers of a family hardware shop pay by UPI to whoever is at the counter, so the money lands on several personal phones. Every night, each person calls the owner and reads out what they received. Munim is the WhatsApp assistant I'm building to replace those calls.</p>
-        <p>Workers forward payment screenshots. OCR runs on our own server, and payment IDs are masked before any LLM sees the text. The owner asks in Hinglish and gets exact totals, computed in SQL, never by the model.</p>
-        <p>Status: built and tested. The pilot at the shop starts once Meta's business verification clears.</p>
-        <div class="facts">
-          <div><b>20/20</b><span>Hinglish questions</span></div>
-          <div><b>~2 s</b><span>LLM extraction</span></div>
-          <div><b>49</b><span>automated tests</span></div>
-          <div><b>0</b><span>payment IDs sent to the cloud</span></div>
-        </div>
-        <p class="stack-line">FastAPI · WhatsApp Cloud API · RapidOCR · NVIDIA Nemotron · SQLite</p>
-        <a class="read" href="projects/munim.html">Read the deployment story</a>
-      </div>
-      <figure class="phone" aria-label="Illustrative mockup of a conversation with Munim, using sample data">
-        <div class="phone-top"><i aria-hidden="true">M</i><div><b>Munim</b><small>WhatsApp · shop assistant</small></div></div>
-        <div class="bubbles">
-          <div class="bubble me">26 nov ki payment nikal ke de<small>21:04</small></div>
-          <div class="bubble bot"><b>Payments · 26 Nov</b><br>Total ₹3,000 (3)<br>Worker A ₹2,000 (2)<br>Worker B ₹1,000 (1)<small>21:04</small></div>
-          <div class="bubble bot">New worker wants to join: #1 Worker C<br>approve 1 · reject 1<small>21:05</small></div>
-          <div class="bubble me">approve 1<small>21:05</small></div>
-        </div>
-        <figcaption>Illustrative mockup · sample data, not a real conversation</figcaption>
-      </figure>
-    </div>
-  </article>
-
-  <!-- 02 ScholarRAG -->
-  <article id="ch-scholarrag" class="chapter reveal" aria-labelledby="srag-h">
-    <header class="ch-head">
-      <span class="ch-no" aria-hidden="true">02</span>
-      <h3 id="srag-h">ScholarRAG</h3>
-      <span class="label">Retrieval-augmented generation · Aug 2026</span>
-    </header>
-    <div class="ch-body layout-paper">
-      <div class="paper">
-        <div class="paper-meta"><span>arXiv-style summary · not a publication</span><span>github.com/mohvijayjain/ScholarRAG</span></div>
-        <h4>ScholarRAG: Measuring What a RAG System Gets Right</h4>
-        <p class="authors">M. Jain</p>
-        <p class="abs-h">Abstract</p>
-        <p>A question-answering assistant for research papers that answers only from the uploaded PDFs and cites <span class="hl">paper, section and page</span> for every claim<span class="cite">[1]</span>. Retrieval blends vector search and BM25, weighted 60 / 40<span class="cite">[2]</span>, and a BGE cross-encoder keeps the top four chunks for Llama 3.1 70B. On 100 hand-written questions across 19 ML papers, RAGAS scores <span class="anno"><span class="hl">faithfulness 0.80</span><svg class="scribble draw" viewBox="0 0 120 50" preserveAspectRatio="none" style="left:-10px;top:-9px;width:calc(100% + 20px);height:calc(100% + 18px)" aria-hidden="true"><path pathLength="100" style="--len:100" vector-effect="non-scaling-stroke" d="M14 30 C 8 12, 50 4, 78 6 C 108 8, 118 20, 112 34 C 104 48, 62 50, 36 46 C 12 42, 4 30, 18 18 C 26 12, 40 9, 52 8"/></svg></span>, context precision 0.71 and context recall 0.70<span class="cite">[3]</span>. Answer relevancy, at 0.52, is the weakest score and the next thing to fix.</p>
-        <p class="refs" style="font-size:13px;color:var(--ink-3);margin:14px 0 0;text-align:left">[1] headings carried across page breaks · [2] MMR k=15 + BM25 k=15 · [3] judged by Llama 3.1 70B; 98 of 100 questions scored</p>
-      </div>
-      <aside class="margin-notes" aria-label="Margin notes">
-        <div class="note-hand"><span class="hand">answers stay on the source ↑</span><p>Faithfulness 0.80: claims in answers are backed by the retrieved text.</p></div>
-        <div class="note-hand"><span class="hand">weakest score, shown anyway</span><p>Answer relevancy 0.52 is published next to the good numbers.</p></div>
-        <a class="read" href="projects/scholarrag.html">Read the paper</a>
-      </aside>
-    </div>
-  </article>
-
-  <!-- 03 Sentinel-AI -->
-  <article id="ch-sentinel" class="chapter reveal" aria-labelledby="sent-h">
-    <header class="ch-head">
-      <span class="ch-no" aria-hidden="true">03</span>
-      <h3 id="sent-h">Sentinel-AI</h3>
-      <span class="label">Self-healing ML monitoring · Jun – Oct 2026</span>
-    </header>
-    <div class="ch-body layout-dash">
-      <div class="dash" role="group" aria-label="Sentinel-AI results drawn as a dashboard">
-        <section class="panel">
-          <div class="panel-h"><b>Drift score</b><span class="label">weights</span></div>
-          <svg class="chart" viewBox="0 0 300 92" role="img" aria-label="Combined drift score: 0.4 statistical, 0.3 SHAP, 0.3 prediction. Retrain at 0.75 or above.">
-            <rect x="0" y="14" width="120" height="26" fill="#181818"/>
-            <rect x="120" y="14" width="90" height="26" fill="#FFDD45" stroke="#181818"/>
-            <rect x="210" y="14" width="90" height="26" fill="#F8F7F2" stroke="#181818"/>
-            <text x="6" y="31" style="fill:#F8F7F2">stat 0.4</text><text x="126" y="31" class="lbl">SHAP 0.3</text><text x="216" y="31" class="lbl">pred 0.3</text>
-            <line x1="225" y1="4" x2="225" y2="56" stroke="#181818" stroke-dasharray="3 3"/>
-            <text x="229" y="10" class="lbl">0.75</text>
-            <line x1="0" y1="64" x2="300" y2="64" stroke="#d8d5ca"/>
-            <text x="0" y="80">WAIT</text><text x="70" y="80">MONITOR</text><text x="156" y="80">ALERT</text><text x="232" y="80" class="lbl">RETRAIN</text>
-          </svg>
-          <p>Statistical, SHAP and prediction drift scored together; 0.75 or more triggers a challenger.</p>
-        </section>
-        <section class="panel">
-          <div class="panel-h"><b>Assistant latency</b><span class="label">/chat</span></div>
-          <svg class="chart" viewBox="0 0 300 92" role="img" aria-label="Assistant answers took 39 to 46 seconds before the fix and about 1 to 2 seconds after.">
-            <text x="0" y="12">before</text>
-            <rect x="0" y="18" width="254" height="18" fill="#181818"/><rect x="254" y="18" width="46" height="18" fill="#181818" opacity=".35"/>
-            <text x="236" y="12" class="lbl">39–46 s</text>
-            <text x="0" y="58">after</text>
-            <rect x="0" y="64" width="13" height="18" fill="#FFDD45" stroke="#181818"/>
-            <text x="20" y="78" class="lbl">~1–2 s</text>
-          </svg>
-          <p>Reasoning tokens pushed answers past a 25 s timeout. Off for this grounded task.</p>
-        </section>
-        <section class="panel">
-          <div class="panel-h"><b>Last retrain</b><span class="label">error, s</span></div>
-          <svg class="chart" viewBox="0 0 300 92" role="img" aria-label="Challenger error 347.6 seconds against champion 326.6 seconds, so the challenger was rejected.">
-            <text x="0" y="12">champion</text>
-            <rect x="0" y="18" width="245" height="18" fill="#181818"/><text x="250" y="32" class="lbl">326.6</text>
-            <text x="0" y="58">challenger</text>
-            <rect x="0" y="64" width="261" height="18" fill="#F8F7F2" stroke="#181818"/><text x="266" y="78" class="lbl">347.6</text>
-          </svg>
-          <span class="stamp">Rejected by gates</span>
-        </section>
-        <div class="dash-foot"><span>model <b>LightGBM</b></span><span>R² <b>0.86</b></span><span>reference <b>7.2M rows</b></span><span>promotion gates <b>4</b></span><span>stack <b>MLflow · FastAPI · PostgreSQL · Docker · AWS EC2</b></span></div>
-      </div>
-      <div class="ch-copy">
-        <p>Models degrade quietly when the world changes. Sentinel-AI watches a NYC taxi trip-duration model, scores drift three ways, retrains a challenger in the background and promotes it only if it passes four validation gates.</p>
-        <p>The gates have rejected challengers so far, which is the system doing its job. A RAG assistant explains every decision, and fixing its 40-second answers is one of the stories in <a href="#broken">Broken &amp; fixed</a>.</p>
-        <a class="read" href="projects/sentinel-ai.html">Open the dashboard</a>
-      </div>
-    </div>
-  </article>
-
-  <!-- 04 GeoSight -->
-  <article id="ch-geosight" class="chapter reveal" aria-labelledby="geo-h">
-    <header class="ch-head">
-      <span class="ch-no" aria-hidden="true">04</span>
-      <h3 id="geo-h">GeoSight</h3>
-      <span class="label">Satellite segmentation · team lead · Jan – May 2026</span>
-    </header>
-    <div class="ch-body layout-geo">
-      <div class="ch-copy">
-        <p>Draw an area on a map and GeoSight pulls a cloud-filtered Sentinel-2 composite, labels every 10 m pixel and extracts the road network as a graph you can route on. I led the team and owned research and model training.</p>
-        <div class="facts">
-          <div><b>69,614</b><span>Sentinel-2 tiles</span></div>
-          <div><b>6</b><span>spectral bands</span></div>
-          <div><b>10 m</b><span>per pixel</span></div>
-        </div>
-        <p class="stack-line">PyTorch · U-Net++ · Google Earth Engine · networkx · Flask · React · Leaflet</p>
-        <a class="read" href="projects/geosight.html">See the case study</a>
-      </div>
-      <div>
-        <figure class="compare" style="margin:0">
-          <img src="assets/geosight-satellite.webp" alt="Sentinel-2 satellite image of a river winding through farmland and villages" width="637" height="484" loading="lazy">
-          <img class="after" src="assets/geosight-landcover.webp" alt="The same area segmented into rural land, water and urban patches" width="637" height="484" loading="lazy">
-          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the satellite image with the predicted land cover">
-          <span class="handle" aria-hidden="true"></span>
-          <span class="tag l" aria-hidden="true">Sentinel-2 input</span>
-          <span class="tag r" aria-hidden="true">Predicted land cover</span>
-        </figure>
-        <div class="compare-cap label"><span>Drag the handle · or use arrow keys</span><span>rural · water · urban</span></div>
-      </div>
-    </div>
-  </article>
-
-  <!-- 05 NetraX -->
-  <article id="ch-netrax" class="chapter reveal" aria-labelledby="netra-h">
-    <header class="ch-head">
-      <span class="ch-no" aria-hidden="true">05</span>
-      <h3 id="netra-h">NetraX</h3>
-      <span class="label">Quantum ML · team project · Smart India Hackathon</span>
-    </header>
-    <div class="ch-body layout-pub">
-      <div class="ch-copy">
-        <p>A diabetic-retinopathy screening tool for rural health centres, built as a team. My part was the hybrid quantum-classical classifier.</p>
-        <p class="stack-line">PyTorch · PennyLane · DINOv2 · FastAPI · React</p>
-        <a class="read" href="projects/netrax.html">Read the study</a>
-      </div>
-      <div class="pub">
-        <div class="abs"><b>Abstract</b><p>DINOv2 features (1,536 values per image) are reduced by PCA to four, one per qubit, and passed through a 4-qubit, 4-layer PennyLane circuit wrapped as a PyTorch layer. A linear head maps its outputs to five retinopathy grades.</p></div>
-        <div class="pub-cols">
-          <div>
-            <h5><span>1</span>Result</h5>
-            <table class="booktabs">
-              <caption>Table 1 · kappa on the team's evaluation</caption>
-              <thead><tr><th>Model</th><th class="n">Kappa</th></tr></thead>
-              <tbody>
-                <tr><td>Baseline</td><td class="n">0.642</td></tr>
-                <tr><td>Hybrid quantum-classical</td><td class="n"><span class="anno"><b>0.725</b><svg class="scribble yellow draw" viewBox="0 0 120 50" preserveAspectRatio="none" style="left:-14px;top:-10px;width:calc(100% + 28px);height:calc(100% + 20px)" aria-hidden="true"><path pathLength="100" style="--len:100" vector-effect="non-scaling-stroke" d="M14 30 C 8 12, 50 4, 78 6 C 108 8, 118 20, 112 34 C 104 48, 62 50, 36 46 C 12 42, 4 30, 18 18 C 26 12, 40 9, 52 8"/></svg></span></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div>
-            <h5><span>2</span>Recognition</h5>
-            <p>Smart India Hackathon, inter-college round: the team ranked <b>61 of 561</b>.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </article>
-  </section>
-
-  <!-- Broken & fixed -->
-  <section id="broken" class="part" aria-labelledby="broken-h">
+  <!-- Engineering notes preview -->
+  <section id="notes" class="part notes-preview" aria-labelledby="notes-h">
     <div class="part-head">
-      <h2 id="broken-h">Things I've broken and fixed</h2>
-      <p>The work that doesn't fit on a results slide. What broke, why it broke, and what I did about it, including the ones still open.</p>
+      <h2 id="notes-h">Engineering Notes</h2>
+      <p class="sub">Things I've broken and fixed.</p>
     </div>
-    <ol class="ledger">
-      <li class="reveal">
-        <span class="no" aria-hidden="true">01</span>
-        <div><h3>The assistant that took 40 seconds to answer</h3><div class="where"><span class="label">Sentinel-AI</span><span class="stamp ok">fixed</span></div></div>
-        <dl><dt>Broke</dt><dd><code>/chat</code> kept erroring: answers took 39–46 seconds, past the 25-second timeout.</dd><dt>Why</dt><dd>The model's reasoning mode added 1,200–1,800 hidden tokens to every answer.</dd><dt>Fix</dt><dd class="fix">Reasoning off for this grounded, retrieval-only task: answers now take about 1–2 seconds, and tests pin the setting.</dd></dl>
-      </li>
-      <li class="reveal">
-        <span class="no" aria-hidden="true">02</span>
-        <div><h3>"Monday" landed on the wrong date</h3><div class="where"><span class="label">Munim</span><span class="stamp ok">fixed</span></div></div>
-        <dl><dt>Broke</dt><dd>One of 20 Hinglish test questions failed: the LLM put "monday ki payment" on the wrong day.</dd><dt>Why</dt><dd>Date arithmetic is the wrong job for a language model.</dd><dt>Fix</dt><dd class="fix">Weekday maths moved into the deterministic rules parser: 19/20 became 20/20, with a test so "sun, aaj ka total" (sun = listen) isn't read as Sunday.</dd></dl>
-      </li>
-      <li class="reveal">
-        <span class="no" aria-hidden="true">03</span>
-        <div><h3>Meta said 200. Nothing arrived.</h3><div class="where"><span class="label">Munim</span><span class="stamp">in progress</span></div></div>
-        <dl><dt>Broke</dt><dd>WhatsApp accepted every reply, and none were delivered.</dd><dt>Why</dt><dd>Logging delivery reports surfaced error 131031: the account is locked until business verification.</dd><dt>Fix</dt><dd class="fix">Started verification with the shop's GST registration; the pilot waits on it.</dd></dl>
-      </li>
-      <li class="reveal">
-        <span class="no" aria-hidden="true">04</span>
-        <div><h3>Cobra pose flipped the user's side</h3><div class="where"><span class="label">Yoga Flow</span><span class="stamp ok">fixed</span></div></div>
-        <dl><dt>Broke</dt><dd>The rule that tells which side the user faces got Cobra wrong.</dd><dt>Why</dt><dd>Hidden hands and a tilted-back head flipped the landmark vote.</dd><dt>Fix</dt><dd class="fix">Added an asana prior and confidence-based frame skipping, so uncertain frames stay silent instead of giving wrong feedback.</dd></dl>
-      </li>
-      <li class="reveal">
-        <span class="no" aria-hidden="true">05</span>
-        <div><h3>One straight knee, two angles: 155° and 183°</h3><div class="where"><span class="label">Yoga Flow</span><span class="stamp ok">fixed · merged</span></div></div>
-        <dl><dt>Broke</dt><dd>My 3D measurement read about 155° on a straight leg; the app's own code reads up to 183° on the same leg.</dd><dt>Why</dt><dd>A card's ranges are only right if they come from the same code the app measures with live.</dd><dt>Fix</dt><dd class="fix">Rebuilt the Baddha Konasana and Paschimottanasana cards with the team's own measurement and summary scripts, dropped bad clips, and both PRs were merged.</dd></dl>
-      </li>
-      <li class="reveal">
-        <span class="no" aria-hidden="true">06</span>
-        <div><h3>The local model answered with nothing</h3><div class="where"><span class="label">F.R.I.D.A.Y</span><span class="stamp">diagnosed</span></div></div>
-        <dl><dt>Broke</dt><dd>My local assistant's Qwen replies came back empty, and structured tasks failed.</dd><dt>Why</dt><dd>Thinking mode spent the whole 256-token output budget before writing an answer.</dd><dt>Fix</dt><dd class="fix">Measured on 50 assistant-style tasks: with thinking off, Qwen 3.5 4B scored 44/50. Streaming layers with AirLLM was slower and no more accurate (41/50). The <code>think:false</code> change is next.</dd></dl>
-      </li>
+    <ol class="note-list">
+      <li><a href="engineering-notes.html#slow-assistant"><span class="no">01</span><span class="t">The assistant that took 40 seconds to answer</span><span class="arr" aria-hidden="true">↗</span></a></li>
+      <li><a href="engineering-notes.html#monday-date"><span class="no">02</span><span class="t">“Monday” landed on the wrong date</span><span class="arr" aria-hidden="true">↗</span></a></li>
+      <li><a href="engineering-notes.html#knee-angle"><span class="no">05</span><span class="t">One straight knee, two angles: 155° and 183°</span><span class="arr" aria-hidden="true">↗</span></a></li>
     </ol>
+    <a class="read" href="engineering-notes.html">View all engineering notes</a>
   </section>
 
   <!-- CV -->
-  <section id="cv" class="part" aria-labelledby="cv-h">
+  <section id="experience" class="part" aria-labelledby="cv-h">
     <div class="part-head">
-      <h2 id="cv-h">Experience &amp; credentials</h2>
+      <h2 id="cv-h">Experience</h2>
       <p>The short version is on the <a href="assets/Mohvijay_Jain_Resume.pdf" target="_blank" rel="noopener">one-page résumé</a>.</p>
     </div>
 
-    <div class="cv" id="experience">
-      <h3>Experience</h3>
+    <div class="cv">
+      <h3>Current role</h3>
       <div class="role">
         <h4>Machine Learning Research Intern</h4>
-        <p class="meta">Yoga Flow · Nov 2026 – present · AI posture-correction app for yoga, covering 38 asanas with practice videos filmed from 3 camera angles.</p>
+        <p class="meta">Yoga Flow · Nov 2026 – present · AI posture correction for yoga, 38 asanas filmed from 3 camera angles.</p>
         <ul>
-          <li>Researched how to judge back posture from a single phone camera: reviewed 21 sources and compared the options on accuracy, browser support and licence terms.</li>
-          <li>Prototyped and tested ideas on our own practice videos, such as a rule that tells which side the user faces (92–100% correct on side and 45° test clips), and documented where each idea failed.</li>
-          <li>Built the "angle cards" (the correct-range limits the app checks against) for Baddha Konasana and Paschimottanasana from expert vs beginner clips, cross-checked the readings, and got both merged into the team repo through pull requests.</li>
+          <li>Built the angle cards (the correct-range limits the app checks against) for Baddha Konasana and Paschimottanasana, cross-checked the readings, and got both merged into the team repo.</li>
+          <li>Prototyped a rule that tells which side the user faces: 92–100% correct on side and 45° test clips, with every failure documented.</li>
+          <li>Researched single-camera back-posture estimation: reviewed 21 sources and compared the options on accuracy, browser support and licence terms.</li>
         </ul>
       </div>
     </div>
@@ -334,21 +306,22 @@
     </div>
 
     <div class="cv" id="certifications">
-      <h3>Certifications &amp; badges</h3>
+      <h3>Credentials</h3>
       <div>
-        <p class="sub-h" id="cert-h">Certifications</p>
-        <ul class="badges" aria-labelledby="cert-h">
+        <ul class="badges featured" aria-label="Certifications">
           <li><a href="https://www.credly.com/badges/1d59b8c8-3b80-43c7-9ba9-44d6e4e1a6c8" target="_blank" rel="noopener">
-            <img src="assets/badges/aws-cloud-practitioner.png" alt="" width="56" height="56" loading="lazy">
+            <img src="assets/badges/aws-cloud-practitioner.png" alt="" width="64" height="64" loading="lazy">
             <span><b>AWS Certified Cloud Practitioner</b><small>Amazon Web Services · valid to Apr 2029</small></span>
           </a></li>
           <li><a href="https://www.credly.com/badges/f5e96b8f-70f4-4cfc-9405-a5a98dd2d93a" target="_blank" rel="noopener">
-            <img src="assets/badges/mckinsey-forward.png" alt="" width="56" height="56" loading="lazy">
+            <img src="assets/badges/mckinsey-forward.png" alt="" width="64" height="64" loading="lazy">
             <span><b>McKinsey.org Forward Program</b><small>McKinsey.org · Dec 2026</small></span>
           </a></li>
         </ul>
-        <p class="sub-h" id="badges">Badges</p>
-        <ul class="badges" aria-labelledby="badges">
+        <div class="cred-foot">
+        <details class="more-creds">
+          <summary>Additional credentials <span class="label">4 course badges</span></summary>
+          <ul class="badges">
           <li><a href="https://www.credly.com/badges/0fd37b43-4ac7-4523-a4a0-1c72a25c4c08" target="_blank" rel="noopener">
             <img src="assets/badges/google-ai-fundamentals.png" alt="" width="56" height="56" loading="lazy">
             <span><b>Google AI Fundamentals</b><small>Google via Coursera · Mar 2026</small></span>
@@ -365,16 +338,18 @@
             <img src="assets/badges/matlab-foundational.png" alt="" width="56" height="56" loading="lazy">
             <span><b>Foundational MATLAB</b><small>MathWorks · Oct 2024</small></span>
           </a></li>
-        </ul>
-        <p style="margin:14px 0 0"><a href="https://www.credly.com/users/mohvijay-jain/badges" target="_blank" rel="noopener">All badges on Credly ↗</a></p>
+          </ul>
+        </details>
+        <p class="credly"><a href="https://www.credly.com/users/mohvijay-jain/badges" target="_blank" rel="noopener">All badges on Credly ↗</a></p>
+        </div>
       </div>
     </div>
 
     <div class="cv">
       <h3 id="ach-h">Recognition</h3>
       <ul class="recog" aria-labelledby="ach-h">
-        <li><b>Smart India Hackathon, inter-college round: rank 61/561</b><span>With NetraX, a diabetic retinopathy screening tool. I built its hybrid quantum-classical classifier, which reached a Kappa of 0.725 against a 0.642 baseline.</span></li>
-        <li><b>Perplexity Campus Partner (Fall 2025)</b><span>Ran live demos of the Comet browser for non-technical students and helped drive its adoption on campus.</span></li>
+        <li><b>Smart India Hackathon, inter-college round: rank 61/561</b><span>With NetraX (chapter 05); I built its hybrid quantum-classical classifier.</span></li>
+        <li><b>Perplexity Campus Partner (Fall 2025)</b><span>Ran live Comet browser demos for non-technical students on campus.</span></li>
       </ul>
     </div>
   </section>
@@ -383,7 +358,7 @@
   <footer id="contact" class="colophon">
     <div>
       <h2>Write to me.</h2>
-      <form class="contact-form" id="contact-form" action="https://formsubmit.co/mohvijayjain12@gmail.com" method="POST">
+      <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
         <div class="field">
           <label for="cf-name">Your name</label>
           <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120">
@@ -392,14 +367,14 @@
           <label for="cf-email">Your email</label>
           <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200">
         </div>
-        <div class="field">
+        <div class="field full">
           <label for="cf-msg">Message</label>
           <textarea id="cf-msg" name="message" required maxlength="5000"></textarea>
         </div>
-        <div class="hp" aria-hidden="true"><label for="cf-honey">Leave this empty</label><input id="cf-honey" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
-        <input type="hidden" name="_subject" value="New message from your portfolio">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
+        <div class="hp" aria-hidden="true"><label for="cf-honey">Leave this empty</label><input id="cf-honey" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="access_key" value="1fd1ebf1-ec26-4e0e-b2a0-76645b4856b4">
+        <input type="hidden" name="subject" value="New message from your portfolio">
+        <input type="hidden" name="from_name" value="mohvijayjain.github.io">
         <div class="row">
           <button type="submit">Send message</button>
           <p class="form-status" role="status" aria-live="polite"></p>
@@ -407,7 +382,8 @@
       </form>
       <p class="mail-alt">Or email me directly: <a href="mailto:mohvijayjain12@gmail.com">mohvijayjain12@gmail.com</a></p>
     </div>
-    <div>
+    <div class="colophon-side">
+      <p class="label">Elsewhere</p>
       <p>Open to AI engineer, forward-deployed engineer and SDE internships.</p>
       <div class="links">
         <a href="https://github.com/mohvijayjain" target="_blank" rel="noopener">GitHub</a>
@@ -419,6 +395,6 @@
     <div class="small-print label"><span>Set in Fraunces, Inter &amp; JetBrains Mono</span><span>Mohvijay Jain · 2026</span></div>
   </footer>
 </div>
-<script src="site.js?v=2"></script>
+<script src="site.js?v=6"></script>
 </body>
 </html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering notes · Things I've broken and fixed · Mohvijay Jain</title>
+<meta name="description" content="Real engineering problems Mohvijay Jain ran into while building Sentinel-AI, Munim, Yoga Flow tools and F.R.I.D.A.Y: what broke, why, and the fix.">
+<link rel="canonical" href="https://mohvijayjain.github.io/engineering-notes.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mohvijay Jain">
+<meta property="og:title" content="Things I've broken and fixed · Mohvijay Jain">
+<meta property="og:description" content="Real engineering problems from my projects: what broke, why, and the fix, including the ones still open.">
+<meta property="og:url" content="https://mohvijayjain.github.io/engineering-notes.html">
+<meta property="og:image" content="https://mohvijayjain.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Mohvijay Jain">
+<meta name="theme-color" content="#F8F7F2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=20">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="masthead">
+    <a class="brand" href="index.html" aria-label="Mohvijay Jain, home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#FFDD45" stroke="#181818" stroke-width="1.5"/><g fill="none" stroke="#181818" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 26V13l6 8.5 6-8.5v13"/><path d="M24.5 13h7M28.5 13v14.5c0 3.5-2 5-5 5"/></g></svg>
+      <span>Mohvijay Jain<small>Engineering notes</small></span>
+    </a>
+    <nav class="menu" aria-label="Main">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="engineering-notes.html" aria-current="page"><span class="long">Engineering </span>Notes</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="pill" href="assets/Mohvijay_Jain_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+    </nav>
+  </header>
+
+  <main id="main">
+  <header class="case-top notes-top">
+    <a class="back" href="index.html">← Home</a>
+    <p class="label" style="margin:14px 0 0">Engineering notes</p>
+    <h1>Things I've broken and fixed.</h1>
+    <p class="dek">Real problems I ran into while building these projects: what broke, why it broke, and what I did about it, including the ones still open.</p>
+  </header>
+
+  <nav class="notes-index" aria-label="All notes">
+    <ol class="note-list">
+      <li><a href="#slow-assistant"><span class="no">01</span><span class="t">The assistant that took 40 seconds to answer</span></a></li>
+      <li><a href="#monday-date"><span class="no">02</span><span class="t">“Monday” landed on the wrong date</span></a></li>
+      <li><a href="#meta-200"><span class="no">03</span><span class="t">Meta said 200. Nothing arrived.</span></a></li>
+      <li><a href="#cobra-side"><span class="no">04</span><span class="t">Cobra pose flipped the user's side</span></a></li>
+      <li><a href="#knee-angle"><span class="no">05</span><span class="t">One straight knee, two angles: 155° and 183°</span></a></li>
+      <li><a href="#empty-answers"><span class="no">06</span><span class="t">The local model answered with nothing</span></a></li>
+    </ol>
+  </nav>
+
+  <section class="notes-body" aria-label="Engineering notes">
+    <ol class="ledger journal">
+<li class="reveal" id="slow-assistant">
+        <a class="no" href="#slow-assistant" aria-label="Link to note 01">01</a>
+        <div><h2>The assistant that took 40 seconds to answer</h2><div class="where"><a class="label proj" href="projects/sentinel-ai.html">Sentinel-AI · case study</a><span class="stamp ok">fixed</span></div></div>
+        <dl><dt>Broke</dt><dd><code>/chat</code> kept erroring: answers took 39–46 seconds, past the 25-second timeout.</dd><dt>Why</dt><dd>The model's reasoning mode added 1,200–1,800 hidden tokens to every answer.</dd><dt>Fix</dt><dd class="fix">Reasoning off for this grounded, retrieval-only task: answers now take about 1–2 seconds, and tests pin the setting.</dd></dl>
+      </li>
+<li class="reveal" id="monday-date">
+        <a class="no" href="#monday-date" aria-label="Link to note 02">02</a>
+        <div><h2>“Monday” landed on the wrong date</h2><div class="where"><a class="label proj" href="projects/munim.html">Munim · case study</a><span class="stamp ok">fixed</span></div></div>
+        <dl><dt>Broke</dt><dd>One of 20 Hinglish test questions failed: the LLM put "monday ki payment" on the wrong day.</dd><dt>Why</dt><dd>Date arithmetic is the wrong job for a language model.</dd><dt>Fix</dt><dd class="fix">Weekday maths moved into the deterministic rules parser: 19/20 became 20/20, with a test so "sun, aaj ka total" (sun = listen) isn't read as Sunday.</dd></dl>
+      </li>
+<li class="reveal" id="meta-200">
+        <a class="no" href="#meta-200" aria-label="Link to note 03">03</a>
+        <div><h2>Meta said 200. Nothing arrived.</h2><div class="where"><a class="label proj" href="projects/munim.html">Munim · case study</a><span class="stamp">in progress</span></div></div>
+        <dl><dt>Broke</dt><dd>WhatsApp accepted every reply, and none were delivered.</dd><dt>Why</dt><dd>Logging delivery reports surfaced error 131031: the account is locked until business verification.</dd><dt>Fix</dt><dd class="fix">Started verification with the shop's GST registration; the pilot waits on it.</dd></dl>
+      </li>
+<li class="reveal" id="cobra-side">
+        <a class="no" href="#cobra-side" aria-label="Link to note 04">04</a>
+        <div><h2>Cobra pose flipped the user's side</h2><div class="where"><a class="label proj" href="index.html#experience">Yoga Flow · experience</a><span class="stamp ok">fixed</span></div></div>
+        <dl><dt>Broke</dt><dd>The rule that tells which side the user faces got Cobra wrong.</dd><dt>Why</dt><dd>Hidden hands and a tilted-back head flipped the landmark vote.</dd><dt>Fix</dt><dd class="fix">Added an asana prior and confidence-based frame skipping, so uncertain frames stay silent instead of giving wrong feedback.</dd></dl>
+      </li>
+<li class="reveal" id="knee-angle">
+        <a class="no" href="#knee-angle" aria-label="Link to note 05">05</a>
+        <div><h2>One straight knee, two angles: 155° and 183°</h2><div class="where"><a class="label proj" href="index.html#experience">Yoga Flow · experience</a><span class="stamp ok">fixed · merged</span></div></div>
+        <dl><dt>Broke</dt><dd>My 3D measurement read about 155° on a straight leg; the app's own code reads up to 183° on the same leg.</dd><dt>Why</dt><dd>A card's ranges are only right if they come from the same code the app measures with live.</dd><dt>Fix</dt><dd class="fix">Rebuilt the Baddha Konasana and Paschimottanasana cards with the team's own measurement and summary scripts, dropped bad clips, and both PRs were merged.</dd></dl>
+      </li>
+<li class="reveal" id="empty-answers">
+        <a class="no" href="#empty-answers" aria-label="Link to note 06">06</a>
+        <div><h2>The local model answered with nothing</h2><div class="where"><span class="label">F.R.I.D.A.Y · personal project</span><span class="stamp">diagnosed</span></div></div>
+        <dl><dt>Broke</dt><dd>My local assistant's Qwen replies came back empty, and structured tasks failed.</dd><dt>Why</dt><dd>Thinking mode spent the whole 256-token output budget before writing an answer.</dd><dt>Fix</dt><dd class="fix">Measured on 50 assistant-style tasks: with thinking off, Qwen 3.5 4B scored 44/50. Streaming layers with AirLLM was slower and no more accurate (41/50). The <code>think:false</code> change is next.</dd></dl>
+      </li>
+    </ol>
+  </section>
+  </main>
+
+  <footer class="colophon">
+    <div>
+      <h2>Seen something break?</h2>
+      <a class="mail" href="mailto:mohvijayjain12@gmail.com">mohvijayjain12@gmail.com</a>
+    </div>
+    <div>
+      <p><a href="index.html">← Back home</a> · <a href="index.html#work">All five projects</a></p>
+      <div class="links">
+        <a href="https://github.com/mohvijayjain" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/mohvijayjn/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="assets/Mohvijay_Jain_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      </div>
+    </div>
+    <div class="small-print label"><span>Set in Fraunces, Inter &amp; JetBrains Mono</span><span>Mohvijay Jain · 2026</span></div>
+  </footer>
+</div>
+<script src="site.js?v=6"></script>
+</body>
+</html>
