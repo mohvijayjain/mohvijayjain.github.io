@@ -116,4 +116,33 @@
         .then(function () { clearTimeout(timer); button.disabled = false; });
     });
   }
+  document.querySelectorAll(".gloss").forEach(function (term) {
+    const button = term.querySelector("button");
+    const tip = term.querySelector('[role="tooltip"]');
+    function show() {
+      tip.hidden = false;
+      const x = term.getBoundingClientRect().left;
+      const rightLimit = document.documentElement.clientWidth - tip.offsetWidth - 12;
+      tip.style.left = Math.min(0, rightLimit - x) + "px";
+    }
+    function hide() { tip.hidden = true; }
+    term.addEventListener("pointerenter", function (e) {
+      if (e.pointerType === "mouse") show();
+    });
+    term.addEventListener("pointerleave", function (e) {
+      if (e.pointerType === "mouse" && !button.matches(":focus-visible")) hide();
+    });
+    button.addEventListener("focus", function () {
+      if (button.matches(":focus-visible")) show();
+    });
+    button.addEventListener("click", show);
+    button.addEventListener("blur", hide);
+    document.addEventListener("pointerdown", function (e) {
+      if (!term.contains(e.target)) hide();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") hide();
+    });
+    window.addEventListener("resize", hide);
+  });
 })();

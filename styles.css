@@ -217,6 +217,17 @@ table.booktabs { width: 100%; border-collapse: collapse; font: 400 15px var(--se
 .ledger dt { font: 500 11px/1.9 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
 .ledger dd { margin: 0; color: var(--ink-2); font-size: 16px; }
 .ledger dd.fix { color: var(--ink); }
+.gloss { position: relative; display: inline-block; }
+.gloss button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: help; text-decoration: underline dotted; text-underline-offset: 4px; }
+.gloss button:is(:hover, :focus-visible), .gloss:has([role="tooltip"]:not([hidden])) button { text-decoration: underline 3px var(--hi); }
+.gloss [role="tooltip"] {
+  position: absolute; bottom: 100%; left: 0; z-index: 2;
+  width: min(286px, 85vw); padding: 12px 15px;
+  border: 1px solid var(--rule); background: rgb(248 247 242 / 78%); color: var(--ink);
+  -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px);
+  box-shadow: 4px 4px 0 var(--hi); font: 400 14px/1.5 var(--sans);
+}
+.gloss [role="tooltip"] code { font: 500 .92em var(--mono); }
 .ledger dd.fix::before { content: ""; display: inline-block; width: 10px; height: 10px; background: var(--hi); border: 1px solid var(--ink); margin-right: 8px; vertical-align: 1px; }
 
 /* ---------- Engineering notes: preview list + journal page ---------- */
@@ -285,6 +296,10 @@ table.booktabs { width: 100%; border-collapse: collapse; font: 400 15px var(--se
 /* ---------- Colophon / footer ---------- */
 .colophon { margin-top: clamp(16px, 2vw, 24px); border-top: 1px solid var(--ink); padding: clamp(24px, 3vw, 36px) 0 22px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 32px 56px; align-items: end; }
 .colophon-side { align-self: start; padding: 18px 0 0 24px; border-left: 1px solid var(--rule-soft); margin-top: clamp(56px, 7vw, 92px); }
+.contact-icons { display: flex; gap: 6px; margin: 0 0 16px -10px; }
+.contact-icons a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.contact-icons svg { width: 24px; height: 24px; }
+.contact-icons a:is(:hover, :focus-visible) { background: var(--hi); }
 .colophon-side .label { margin: 0 0 10px; }
 .colophon h2 { margin: 0; font: 600 clamp(40px, 4.8vw, 62px)/.92 var(--serif); letter-spacing: -.045em; }
 .colophon .mail { display: inline-block; margin-top: 22px; font: 500 clamp(20px, 2.4vw, 28px) var(--serif); }

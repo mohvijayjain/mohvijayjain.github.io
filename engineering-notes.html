@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Engineering notes · Things I've broken and fixed · Mohvijay Jain</title>
-<meta name="description" content="How Mohvijay Jain reduced response times in a retrieval assistant and fixed weekday parsing in Munim.">
+<meta name="description" content="Engineering notes by Mohvijay Jain on model latency, weekday parsing and a failed retraining run after a move from AWS to Azure.">
 <link rel="canonical" href="https://mohvijayjain.github.io/engineering-notes.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mohvijay Jain">
 <meta property="og:title" content="Things I've broken and fixed · Mohvijay Jain">
-<meta property="og:description" content="How I fixed slow replies in a retrieval assistant and a date parsing bug in Munim.">
+<meta property="og:description" content="How I debugged slow replies, a date parsing bug and a retraining failure that never appeared on the dashboard.">
 <meta property="og:url" content="https://mohvijayjain.github.io/engineering-notes.html">
 <meta property="og:image" content="https://mohvijayjain.github.io/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20">
+<link rel="stylesheet" href="styles.css?v=24">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,7 +33,7 @@
       <a href="index.html#work">Work</a>
       <a href="index.html#experience">Experience</a>
       <a href="engineering-notes.html" aria-current="page"><span class="long">Engineering </span>Notes</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="#contact">Contact</a>
       <a class="pill" href="assets/Mohvijay_Jain_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
     </nav>
   </header>
@@ -50,6 +50,7 @@
     <ol class="note-list">
       <li><a href="#slow-assistant"><span class="no">01</span><span class="t">The assistant that took 40 seconds to answer</span></a></li>
       <li><a href="#monday-date"><span class="no">02</span><span class="t">“Monday” landed on the wrong date</span></a></li>
+      <li><a href="#azure-retraining"><span class="no">03</span><span class="t">Retraining failed silently after the move from AWS to Azure</span></a></li>
     </ol>
   </nav>
 
@@ -65,26 +66,71 @@
         <div><h2>“Monday” landed on the wrong date</h2><div class="where"><a class="label proj" href="projects/munim.html">Munim · case study</a><span class="stamp ok">fixed</span></div></div>
         <dl><dt>Broke</dt><dd>One of 20 Hinglish test questions failed: the LLM put "monday ki payment" on the wrong day.</dd><dt>Why</dt><dd>Date arithmetic is the wrong job for a language model.</dd><dt>Fix</dt><dd class="fix">Weekday maths moved into the deterministic rules parser: 19/20 became 20/20, with a test so "sun, aaj ka total" (sun = listen) isn't read as Sunday.</dd></dl>
       </li>
+<li class="reveal" id="azure-retraining">
+        <a class="no" href="#azure-retraining" aria-label="Link to note 03">03</a>
+        <div><h2>Retraining failed silently after the move from AWS to Azure</h2><div class="where"><a class="label proj" href="projects/sentinel-ai.html">Vigil · case study</a><span class="stamp ok">fixed</span></div></div>
+        <dl style="overflow-wrap:anywhere">
+          <dt>Broke</dt><dd>Azure’s first drift-triggered run trained a model, then crashed before comparing it with Champion v4. The dashboard showed no failure.</dd>
+          <dt>Why</dt><dd><strong>Missing files.</strong> MLflow listed v4, but the 87-byte backup contained no model files.<br><strong>Outdated schema.</strong> PostgreSQL lacked the <code>status</code> and <code>error_message</code> columns, so the error handler couldn’t log the failure.</dd>
+          <dt>Fix</dt><dd class="fix">I corrected <code>set_champions()</code> to <code>set_champion()</code>, registered the serving model as Champion v5, then backed up PostgreSQL and applied <span class="gloss"><button type="button" aria-describedby="migration-001">migration <code>001</code></button><span role="tooltip" id="migration-001" hidden>Added <code>status</code> and <code>error_message</code> to <code>retraining_events</code> so the dashboard could show which runs failed and why.</span></span>.</dd>
+          <dt>Result</dt><dd>The API serves v5. Failed runs now appear on the dashboard. Both previous events were preserved and marked <code>rejected</code>.</dd>
+          <dt>Lesson</dt><dd>After a migration, load the Champion and verify that a failed run reaches the dashboard.</dd>
+          <dt>Logs</dt><dd><details><summary>View both errors</summary>
+            <p><code>mlflow.exceptions.MlflowException: No such artifact: ''<br>RuntimeError: Could not load Champion version 4</code></p>
+            <p><code>psycopg2.errors.UndefinedColumn: column "status" of relation "retraining_events" does not exist</code></p>
+          </details></dd>
+        </dl>
+      </li>
     </ol>
   </section>
   </main>
 
-  <footer class="colophon">
+  <footer id="contact" class="colophon">
     <div>
       <h2>Seen something break?</h2>
-      <a class="mail" href="mailto:mohvijayjain12@gmail.com">mohvijayjain12@gmail.com</a>
+      <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <div class="field">
+          <label for="cf-name">Your name</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120">
+        </div>
+        <div class="field">
+          <label for="cf-email">Your email</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200">
+        </div>
+        <div class="field full">
+          <label for="cf-msg">Message</label>
+          <textarea id="cf-msg" name="message" required maxlength="5000"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="cf-honey">Leave this empty</label><input id="cf-honey" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="access_key" value="1fd1ebf1-ec26-4e0e-b2a0-76645b4856b4">
+        <input type="hidden" name="subject" value="New message from your portfolio">
+        <input type="hidden" name="from_name" value="mohvijayjain.github.io">
+        <div class="row">
+          <button type="submit">Send message</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <p class="mail-alt">Or email me directly: <a href="mailto:mohvijayjain12@gmail.com">mohvijayjain12@gmail.com</a></p>
     </div>
-    <div>
-      <p><a href="index.html">← Back home</a> · <a href="index.html#work">All five projects</a></p>
-      <div class="links">
-        <a href="https://github.com/mohvijayjain" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/mohvijayjn/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="assets/Mohvijay_Jain_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <div class="colophon-side">
+      <p class="label">Elsewhere</p>
+      <p>Open to AI engineer, forward-deployed engineer and SDE internships.</p>
+      <div class="contact-icons">
+        <a href="https://github.com/mohvijayjain" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.75 11.75 0 0 0-3.71 22.9c.59.11.8-.25.8-.56v-2.2c-3.27.71-3.96-1.39-3.96-1.39-.53-1.36-1.3-1.72-1.3-1.72-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.21 1.8 1.21 1.05 1.8 2.75 1.28 3.42.98.11-.76.41-1.28.75-1.57-2.61-.3-5.36-1.31-5.36-5.81 0-1.28.46-2.33 1.21-3.15-.12-.3-.52-1.49.12-3.11 0 0 .99-.32 3.23 1.2a11.3 11.3 0 0 1 5.88 0c2.24-1.52 3.23-1.2 3.23-1.2.64 1.62.24 2.81.12 3.11.75.82 1.21 1.87 1.21 3.15 0 4.51-2.76 5.51-5.38 5.8.42.37.8 1.08.8 2.18v3.24c0 .31.21.68.81.56A11.75 11.75 0 0 0 12 .5Z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/mohvijayjn/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM6 4a1.9 1.9 0 1 0 0 3.8A1.9 1.9 0 0 0 6 4ZM4.35 9v11h3.3V9Zm5.6 0v11h3.3v-5.55c0-1.53.36-2.76 2.04-2.76 1.66 0 1.7 1.48 1.7 2.86V20h3.32v-6.15c0-3.02-.64-5.12-4.03-5.12-1.63 0-2.72.89-3.17 1.73V9Z"/></svg>
+        </a>
+        <a href="assets/Mohvijay_Jain_Resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF)" title="Resume (PDF)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h10l5 5v15H4V2h1Zm9 0v6h6M8 16h8M8 19h5"/><circle cx="9.5" cy="7" r="1.6"/><path d="M6.5 12c.6-2.7 5.4-2.7 6 0"/></svg>
+        </a>
       </div>
+      <a href="index.html">← Back home</a>
     </div>
     <div class="small-print label"><span>Set in Fraunces, Inter &amp; JetBrains Mono</span><span>Mohvijay Jain · 2026</span></div>
   </footer>
 </div>
-<script src="site.js?v=6"></script>
+<script src="site.js?v=7"></script>
 </body>
 </html>
