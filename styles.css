@@ -83,6 +83,16 @@ img { max-width: 100%; display: block; }
 .skills dt { font-weight: 600; }
 .skills dd { margin: 0; color: var(--muted); }
 
+/* Certifications (Credly badges) */
+#certifications .work-head { margin-bottom: 20px; }
+#certifications .work-head h2 { margin: 0; }
+.badges { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.badges a { display: flex; align-items: center; gap: 14px; height: 100%; padding: 16px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; transition: border-color .12s ease, box-shadow .12s ease; }
+.badges a:hover { color: var(--ink); border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.badges img { width: 72px; height: 72px; flex: none; object-fit: contain; }
+.badges b { display: block; font-size: 15px; font-weight: 600; line-height: 1.35; }
+.badges small { display: block; margin-top: 4px; font-size: 13px; color: var(--soft); }
+
 /* Footer */
 .cta { margin: 48px 0 72px; border: 3px solid var(--ink); background: var(--ink); color: #fff; padding: 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
 .cta h2 { margin: 0; font-family: var(--display); font-size: 32px; font-weight: 700; }
@@ -154,6 +164,7 @@ table.results { border-collapse: collapse; width: 100%; font-size: 15px; margin:
 /* Four stat boxes get too narrow on tablets: switch to two per row */
 @media (max-width: 900px) {
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .badges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   .case-split { grid-template-columns: 1fr; gap: 28px; }
@@ -167,7 +178,8 @@ table.results { border-collapse: collapse; width: 100%; font-size: 15px; margin:
   .card-feature { padding: 22px; box-shadow: 5px 5px 0 var(--ink); }
   .nav-links { gap: 16px; }
   .skills { grid-template-columns: 1fr; }
+  .badges { grid-template-columns: 1fr; }
   .cta { padding: 28px; }
   .cta h2 { font-size: 24px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .badges a { transition: none; } }
